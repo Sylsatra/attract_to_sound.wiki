@@ -1,104 +1,197 @@
-<html><head></head><body><h1>🎧 Sound Attract Mod – Build &amp; Run Guide</h1>
-<h2>📚 Table of Contents</h2>
-<ul>
-<li><strong>Cloning the Mod</strong></li>
-<li><strong>Setting Up the Development Environment</strong></li>
-<li><strong>Running the Mod in Development</strong></li>
-<li><strong>Building the Mod</strong></li>
-<li><strong>Modifying the Code &amp; Configuration</strong></li>
-<li><strong>Troubleshooting</strong></li>
-</ul>
 <hr>
-<h2>📞 Cloning the Mod</h2>
-<p>First, clone the <strong>Sound Attract Mod</strong> from GitHub.</p>
-<h3><strong>Mac &amp; Linux:</strong></h3>
-<pre><code class="language-sh">git clone https://github.com/Sylsatra/attracted_to_sound.git
-cd attracted_to_sound
-</code></pre>
-<h3><strong>Windows (CMD or PowerShell):</strong></h3>
-<pre><code class="language-powershell">git clone https://github.com/Sylsatra/attracted_to_sound.git
-cd attracted_to_sound
-</code></pre>
+<h1>🎧 Sound Attract Mod – Build &amp; Run Guide</h1>
 <hr>
 <h2>⚙️ Setting Up the Development Environment</h2>
 <p>Before building the mod, you need to set up your development environment.</p>
-<h3><strong>1️⃣ Install Java 17</strong></h3>
-<p>Ensure you have <strong>Java 17</strong> installed, as Forge 1.18.2 requires it.</p>
-<h3><strong>2️⃣ Generate Minecraft Forge Workspace</strong></h3>
-<p>Once Java 17 is installed, navigate to your mod folder and run:</p>
-<h4><strong>Mac &amp; Linux:</strong></h4>
-<pre><code class="language-sh">./gradlew genEclipseRuns
-</code></pre>
-<h4><strong>Windows (CMD or PowerShell):</strong></h4>
-<pre><code class="language-powershell">gradlew genEclipseRuns
-</code></pre>
-<p>This sets up <strong>Forge and dependencies</strong> for development.</p>
+<h3>1️⃣ Install Java 17</h3>
+<p>Ensure you have <strong>Java 17</strong> installed, as Forge 47.3+ requires it.</p>
+<h3>2️⃣ Generate Minecraft Forge Workspace</h3>
+<p>Once Java 17 is installed, navigate to your mod folder and run the setup script.</p>
 <hr>
 <h2>🚀 Running the Mod in Development</h2>
-<p>To test the mod in Minecraft without building a <code inline="">.jar</code> file:</p>
-<h3><strong>Run the Mod in a Dev Environment</strong></h3>
-<h4><strong>Mac &amp; Linux:</strong></h4>
-<pre><code class="language-sh">./gradlew runClient
-</code></pre>
-<h4><strong>Windows (CMD or PowerShell):</strong></h4>
-<pre><code class="language-powershell">gradlew runClient
-</code></pre>
-<ul>
-<li>This launches <strong>Minecraft Forge with your mod installed</strong>.</li>
-<li>Any code changes will <strong>take effect immediately</strong> after restarting the client.</li>
-</ul>
+<p>To test the mod in Minecraft without building a <code inline="">.jar</code> file, use the development environment's run configuration.</p>
 <hr>
 <h2>📦 Building the Mod</h2>
-<p>When you’re ready to package your mod into a <code inline="">.jar</code> file:</p>
-<h4><strong>Mac &amp; Linux:</strong></h4>
-<pre><code class="language-sh">./gradlew build
-</code></pre>
-<h4><strong>Windows (CMD or PowerShell):</strong></h4>
-<pre><code class="language-powershell">gradlew build
-</code></pre>
-<p>Once finished, the <code inline="">.jar</code> file will be located in:
-📂 <code inline="">build/libs/attracted_to_sound-1.18.2.jar</code></p>
+<p>When you're ready to package your mod into a <code inline="">.jar</code> file:</p>
+<p>Once finished, the <code inline="">.jar</code> file will be located in:<br>
+📂 <code inline="">build/libs/soundattract-1.1.0.jar</code> <em>(Filename may vary based on <code inline="">gradle.properties</code>)</em></p>
 <hr>
 <h2>🛠️ Modifying the Code &amp; Configuration</h2>
+<p>The main config file is generated on first run:<br>
+📂 <code inline="">config/soundattract-common.toml</code></p>
+<p>You can also modify default values directly in the source code before building:</p>
 
 File | What It Does | Location
 -- | -- | --
-SoundAttractMod.java | Main mod class | src/main/java/com/example/soundattract/
-SoundAttractConfig.java | Config file settings | src/main/java/com/example/soundattract/config/
-SoundAttractionEvents.java | Handles entity AI registration | src/main/java/com/example/soundattract/
-AttractionGoal.java | Defines entity attraction AI | src/main/java/com/example/soundattract/ai/
-SoundTracker.java | Tracks recent sounds | src/main/java/com/example/soundattract/
-SoundMessage.java | Handles network messages | src/main/java/com/example/soundattract/
-SoundAttractNetwork.java | Manages network interactions | src/main/java/com/example/soundattract/
-mods.toml | Mod metadata & dependencies | src/main/resources/META-INF/mods.toml
-build.gradle | Gradle build script | Root folder (attracted_to_sound/)
+SoundAttractMod.java | Main mod class, initialization | src/main/java/com/example/soundattract/
+SoundAttractConfig.java | Defines all configuration options and defaults | src/main/java/com/example/soundattract/config/
+SoundAttractionEvents.java | Event listeners (AI goals, sound tracking) | src/main/java/com/example/soundattract/
+AttractionGoal.java | Core AI logic for sound attraction | src/main/java/com/example/soundattract/ai/
+SoundTracker.java | Manages active/interesting sounds | src/main/java/com/example/soundattract/
+SoundMessage.java / SoundAttractNetwork.java | Network synchronization for sounds | src/main/java/com/example/soundattract/
+VoiceChatIntegration.java | Integration with Simple Voice Chat | src/main/java/com/example/soundattract/integration/
+TaczIntegrationEvents.java | Integration with Timeless and Classics Zero (TACZ) | src/main/java/com/example/soundattract/integration/
+mods.toml | Mod metadata and dependencies | src/main/resources/META-INF/
+build.gradle / gradle.properties | Build script and project properties | Root folder
 
 
-<h3><strong>Editing Configuration</strong></h3>
-<p>Modify <code inline="">SoundAttractConfig.java</code> to:</p>
+<hr>
+<h3>⚙️ Editing Configuration (<code inline="">soundattract-common.toml</code>)</h3>
+<p>This file controls how the mod behaves.</p>
+<h4>[General]</h4>
 <ul>
-<li>Change <strong>sound hearing radius</strong> (<code inline="">SOUND_HEARING_RADIUS</code>).</li>
-<li>Adjust <strong>sound lifetime and cooldown</strong> for better responsiveness.</li>
-<li>Add <strong>new entities and sounds</strong> that trigger attraction.</li>
+<li>
+<p><code inline="">attractedEntities</code>: List of entity IDs (e.g., <code inline="">"minecraft:zombie"</code>) that react to sound.</p>
+</li>
+<li>
+<p><code inline="">soundConfigs</code>: List of sound definitions:</p>
+<ul>
+<li>
+<p>Format: <code inline="">"sound_event_id;range;weight"</code></p>
+</li>
+<li>
+<p>Example: <code inline="">"minecraft:block.chest.open;10;3"</code><br>
+(Chest heard up to 10 blocks, weight 3).</p>
+</li>
+</ul>
+</li>
+<li>
+<p><code inline="">soundLifetimeTicks</code>: Sound duration in ticks (20 ticks = 1s).</p>
+</li>
+<li>
+<p><code inline="">scanCooldownTicks</code>: Delay between mob sound scans.</p>
+</li>
+<li>
+<p><code inline="">arrivalDistance</code>: How close a mob gets to a sound.</p>
+</li>
+<li>
+<p><code inline="">mobMoveSpeed</code>: Movement speed multiplier.</p>
+</li>
+<li>
+<p><code inline="">mobScanRadius</code>: Initial sound detection radius.</p>
+</li>
+</ul>
+<h4>[Player Movement Sounds]</h4>
+<ul>
+<li>
+<p><code inline="">enableSoundBasedDetection</code>: If <code inline="">true</code>, mobs react to player footsteps.</p>
+</li>
+<li>
+<p><code inline="">enableMovementBasedDetection</code>: If <code inline="">true</code>, mobs react based on player speed.</p>
+</li>
+<li>
+<p><code inline="">movementCheckFrequencyTicks</code>: How often player speed is checked.</p>
+</li>
+<li>
+<p><code inline="">playerStepSounds</code>: List of sound IDs considered player steps.</p>
+</li>
+<li>
+<p><code inline="">playerSpeedConfigs</code>: Detection logic based on speed:</p>
+<ul>
+<li>
+<p>Format: <code inline="">"minSpeed;maxSpeed;range;weight"</code></p>
+</li>
+<li>
+<p>Example: <code inline="">"0.0;1.5;4;1"</code> (sneaking)</p>
+</li>
+<li>
+<p>Example: <code inline="">"4.0;6.0;16;3"</code> (sprinting)</p>
+</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>Note:</strong> Speed ranges should be contiguous and ordered.</p>
+</blockquote>
+<h4>[Voice Chat Integration] <em>(Requires Simple Voice Chat)</em></h4>
+<ul>
+<li>
+<p><code inline="">enableVoiceChatIntegration</code>: Enables integration.</p>
+</li>
+<li>
+<p><code inline="">enableVoiceChatDetection</code>: Mobs react to voice chat.</p>
+</li>
+<li>
+<p><code inline="">voiceChatWhisperRange</code>: Whisper detection range.</p>
+</li>
+<li>
+<p><code inline="">voiceChatNormalRange</code>: Normal voice detection range.</p>
+</li>
+<li>
+<p><code inline="">voiceChatWeight</code>: Priority of voice sound.</p>
+</li>
+</ul>
+<h4>[TACZ Integration] <em>(Requires Timeless and Classics Zero)</em></h4>
+<ul>
+<li>
+<p><code inline="">enableTaczIntegration</code>: Enables integration.</p>
+</li>
+<li>
+<p><code inline="">taczReloadRange</code> / <code inline="">taczReloadWeight</code>: Sound settings for reloads.</p>
+</li>
+<li>
+<p><code inline="">taczShootRange</code> / <code inline="">taczShootWeight</code>: Sound settings for gunshots.</p>
+</li>
 </ul>
 <hr>
 <h2>❓ Troubleshooting</h2>
-<h3><strong>1️⃣ Gradle Fails to Build</strong></h3>
-<h4><strong>Error: Java Version Issue</strong></h4>
-<p>If Gradle fails with a <strong>Java version error</strong>, check your Java version:</p>
-<pre><code class="language-sh">java -version
-</code></pre>
-<p>Ensure it's <strong>Java 17</strong>. If not, install it as shown earlier.</p>
-<h3><strong>2️⃣ Game Crashes on Launch</strong></h3>
-<p>Check your logs in:
-📂 <code inline="">run/logs/latest.log</code></p>
-<p>Common issues:</p>
+<h3>1️⃣ Gradle Fails to Build</h3>
+<h4>Java Version Issue</h4>
+<p>Make sure you're using Java 17.</p>
+<h3>2️⃣ Game Crashes on Launch</h3>
+<p>Check logs: 📂 <code inline="">run/logs/latest.log</code></p>
 <ul>
-<li><strong>Incorrect dependency in <code inline="">mods.toml</code></strong> → Check <code inline="">versionRange</code>.</li>
-<li><strong>Entities not reacting to sound?</strong> → Add them to <code inline="">ATTRACTED_ENTITIES</code> in <code inline="">SoundAttractConfig.java</code>.</li>
-<li><strong>Sound event not triggering movement?</strong> → Make sure it's listed in <code inline="">SOUNDS_TO_ATTRACT</code>.</li>
+<li>
+<p><strong>Dependency Issues</strong>: Check <code inline="">mods.toml</code> version ranges (Minecraft <code inline="">[1.20,1.21)</code>, Forge <code inline="">[47,)</code>)</p>
+</li>
+<li>
+<p><strong>Invalid Config</strong>: Delete <code inline="">soundattract-common.toml</code> to regenerate if syntax errors are present.</p>
+</li>
+</ul>
+<h3>3️⃣ Mobs Not Reacting?</h3>
+<ul>
+<li>
+<p><strong>Mob Not Listed?</strong> Add it to <code inline="">attractedEntities</code>.</p>
+</li>
+<li>
+<p><strong>Sound Not Listed?</strong> Add it to <code inline="">soundConfigs</code>.</p>
+</li>
+<li>
+<p><strong>Range Too Small?</strong> Increase the <code inline="">range</code> or <code inline="">mobScanRadius</code>.</p>
+</li>
+<li>
+<p><strong>Weight Too Low?</strong> Raise the <code inline="">weight</code> for the desired sound.</p>
+</li>
+<li>
+<p><strong>Player Movement Issues?</strong></p>
+<ul>
+<li>
+<p>Confirm <code inline="">enableSoundBasedDetection</code> and <code inline="">enableMovementBasedDetection</code> are <code inline="">true</code>.</p>
+</li>
+<li>
+<p>Check if step sounds are in <code inline="">playerStepSounds</code>.</p>
+</li>
+<li>
+<p>Ensure <code inline="">playerSpeedConfigs</code> cover all speed ranges.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Integration Issues?</strong></p>
+<ul>
+<li>
+<p>Check that <code inline="">enableVoiceChatIntegration</code> / <code inline="">enableTaczIntegration</code> are <code inline="">true</code>.</p>
+</li>
+<li>
+<p>Ensure <code inline="">enableVoiceChatDetection</code> is also <code inline="">true</code> (for voice).</p>
+</li>
+<li>
+<p>Verify ranges/weights are correctly configured.</p>
+</li>
+</ul>
+</li>
 </ul>
 <hr>
 <h2>🎯 Conclusion</h2>
-<p>Now you can <strong>build, test, and modify</strong> the <strong>Sound Attract Mod</strong> with ease! 🚀🎵
-If you have any issues, open an <strong>issue on GitHub</strong>.</p></body></html>
+<p>You’re now equipped to build, configure, and troubleshoot the <strong>Sound Attract</strong> mod. Have fun making mobs <em>hear</em> the chaos!</p>
+<hr>
