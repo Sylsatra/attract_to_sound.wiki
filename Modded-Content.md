@@ -69,4 +69,4 @@ taczAttachmentReductions = ["modguns:suppressor;40"]
 
 ---
 
-For more advanced integration (e.g., custom AI logic), see [Advanced Customization](./Advanced-Customization).
+For more advanced integration (e.g., custom AI logic), see [Integrations](./Integrations).
