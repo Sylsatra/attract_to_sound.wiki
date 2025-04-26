@@ -1,0 +1,50 @@
+# Changelog
+
+Stay up to date with the latest changes, improvements, and fixes in **Attract to Sound**. For a complete changelog, see the mod’s release pages on [CurseForge](https://www.curseforge.com/minecraft/mc-mods/attract-to-sound/files) or [Modrinth](https://modrinth.com/mod/attract-to-sound/versions).
+
+---
+
+## Recent Releases
+
+### v2.0.0 (2025-04-26)
+- **Major Update!**  
+  Please remove your previous config before updating.
+- Major rewrite for Minecraft 1.20.1.
+- Advanced mob grouping and pathfinding.
+- Dynamic camouflage and stealth system.
+- Improved sound muffling and custom block support.
+- Overhauled Voice Chat and TacZ Guns integrations.
+- Performance improvements and bug fixes.
+
+### v1.1.2 (2025-04-23)
+- Version released for 1.18.2, 1.19.2.
+- Wools, solid blocks, and non-solid blocks can now muffle sounds.
+- Updated mob AI intelligence.
+- Bug fix for previous update typo.
+
+### v1.1.1 (2025-04-21)
+- Each default gun from TacZ mod now has a custom range and weight.
+
+### v1.1.0 (2025-04-19/20)
+- Major update for 1.19.2 and 1.20.1.
+- **Important:** Delete previous config for best results.
+- New features:
+  - Support for modded sounds.
+  - Sound weight system: mobs prioritize louder/more important sounds.
+  - Player movement sounds: running is noisy, sneaking/crawling is stealthy.
+  - Simple Voice Chat integration: voice attracts mobs, whispering reduces range.
+  - TacZ gun integration: shooting, reloading, and hits attract mobs.
+
+### v1.0.1 (2025-03-09/30)
+- Update for Minecraft 1.18, 1.19, and 1.20.
+
+### v1.0.0 (2025-03-04)
+- Initial release: sound-based mob AI, config system, multiplayer support.
+
+---
+
+For the most detailed and up-to-date changelog, visit:
+- [CurseForge Releases](https://www.curseforge.com/minecraft/mc-mods/attract-to-sound/files)
+- [Modrinth Releases](https://modrinth.com/mod/attract-to-sound/versions)
+
+If you have suggestions or want to see older versions, check the release notes on the project pages.
