@@ -35,7 +35,6 @@ Welcome to the official wiki for the **Attract to Sound** mod. This mod introduc
 - [Configuration Guide](./Configuration)
 - [Adding Modded Content](./Modded-Content)
 - [Integrations](./Integrations)
-- [Advanced Customization](./Advanced-Customization)
 - [Media & Links](./Media-and-Links)
 - [FAQ](./FAQ)
 - [Community & Contributing](./Community-and-Contributing)
