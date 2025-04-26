@@ -49,4 +49,4 @@ Find answers to the most common questions about **Attract to Sound**. For more h
 
 ---
 
-For more advanced questions, see the [Configuration Guide](./Configuration) and [Advanced Customization](./Advanced-Customization).
+For more advanced questions, see the [Configuration Guide](./Configuration).
