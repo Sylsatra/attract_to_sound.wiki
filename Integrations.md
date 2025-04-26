@@ -68,7 +68,7 @@ The **Attract to Sound** mod supports seamless integration with several popular 
 
 ## ⚙️ Custom Integrations
 - Attract to Sound is designed to be mod-friendly. You can add support for other mods by specifying their entity, block, or sound IDs in the config.
-- For advanced integration, see [Modded Content](./Modded-Content) and [Advanced Customization](./Advanced-Customization).
+- For advanced integration, see [Modded Content](./Modded-Content) and [Configuration](./Configuration).
 
 ---
 
