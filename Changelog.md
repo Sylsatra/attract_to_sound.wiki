@@ -5,8 +5,10 @@ Stay up to date with the latest changes, improvements, and fixes in **Attract to
 ---
 
 ## Recent Releases
+### v2.0.0 for 1.19.2 (2025-04-27)
+- A backward port to 1.19.2.
 
-### v2.0.0 (2025-04-26)
+### v2.0.0 for 1.20.1 (2025-04-26)
 - **Major Update!**  
   Please remove your previous config before updating.
 - Major rewrite for Minecraft 1.20.1.
