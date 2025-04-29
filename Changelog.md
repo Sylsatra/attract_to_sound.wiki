@@ -5,6 +5,10 @@ Stay up to date with the latest changes, improvements, and fixes in **Attract to
 ---
 
 ## Recent Releases
+
+### v2.0.1 for 1.20.1 & 1.19.2 (2025-04-29)
+- A simple fallback if the added sound doesn't provide a source.
+
 ### v2.0.0 for 1.19.2 (2025-04-27)
 - A backward port to 1.19.2.
 
