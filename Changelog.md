@@ -6,6 +6,12 @@ Stay up to date with the latest changes, improvements, and fixes in **Attract to
 
 ## Recent Releases
 
+### v2.0.2 for 1.20.1 (2025-04-30)
+- Added support for:
++ ewewukek's Musket Mod.
++ MrCrayfish's Gun Mod [Unofficial]
++ Tacz Suffuse GunSmoke pack
+
 ### v2.0.1 for 1.20.1 & 1.19.2 (2025-04-29)
 - A simple fallback if the added sound doesn't provide a source.
 
