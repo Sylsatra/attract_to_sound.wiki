@@ -6,6 +6,9 @@ Stay up to date with the latest changes, improvements, and fixes in **Attract to
 
 ## Recent Releases
 
+### v2.0.3 for 1.20.1 (2025-05-02)
+- Bug Fix for Server Side
+
 ### v2.0.2 for 1.20.1 (2025-04-30)
 - Added support for:
 + ewewukek's Musket Mod.
