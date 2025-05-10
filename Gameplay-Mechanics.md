@@ -19,13 +19,20 @@ The **Attract to Sound** mod transforms how mobs interact with players and the e
 
 ---
 
-## 🥷 Camouflage & Stealth System
-- **Dynamic camouflage**: Wear a full set of dyed armor and stay near matching blocks to reduce your detection range.
-    - The more matching blocks (up to 6 adjacent), the stronger the camouflage effect (scales quadratically).
-    - Crawling on a matching block gives maximum camouflage.
-- Camouflage works with both vanilla and modded blocks/armor—fully customizable in the config file.
-- **Partial camouflage** is possible: the effect increases rapidly as you add more matching blocks.
+## 🥷 Camouflage & Stealth System (Updated)
+- Advanced camouflage: To reduce your detection range, wear a full set of matching armor (such as dyed leather or a custom set defined in the config).
+- Camouflage sets and valid armor types/colors are fully customizable, supporting both vanilla and modded gear.
+- Block-based stealth: Stand near blocks that match your camouflage set. The system checks the six blocks directly adjacent to you (above, below, north, south, east, west).
+- The more matching adjacent blocks, the stronger your camouflage—scaling quadratically for maximum effect.
+- Crawling on a matching block gives the highest stealth bonus.
+- Partial camouflage: If enabled in the config, you can benefit even if only some armor pieces or blocks match—though the effect is weaker. The more pieces/blocks match, the better.
+- Dynamic detection: Mobs will check your camouflage and nearby blocks each tick, and may ignore you if your stealth factor is high enough.
+- Customizable: All camouflage sets, block lists, and stealth rules are defined in the config file, supporting full mod integration.
+Tips:
 
+- For best results, wear a full set of matching armor and crawl or sneak on matching blocks.
+- Experiment with custom camouflage sets and block types in the config to suit your environment and playstyle.
+- Use partial camouflage to your advantage when perfect matches aren’t possible.
 ---
 
 ## 🗣️ Voice Chat Detection
