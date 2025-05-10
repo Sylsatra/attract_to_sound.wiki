@@ -156,7 +156,7 @@ The mod simulates how blocks can dampen or “muffle” sound, affecting how far
 
 - **Camouflage Sets:**  
   Defined in `camouflageSets` as:  
-  `color;helmet;chestplate;leggings;boots[;block1;block2;...]`  
+  `color;helmet;chestplate;leggings;boots;block1;block2;...`  
   - `color` is a hex color for dyed leather or a custom identifier.
   - The four armor pieces are specified by item ID.
   - Any number of block IDs can be listed after the armor pieces.
