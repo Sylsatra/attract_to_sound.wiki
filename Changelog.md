@@ -6,6 +6,15 @@ Stay up to date with the latest changes, improvements, and fixes in **Attract to
 
 ## Recent Releases
 
+### v2.0.4 for 1.20.1 Forge and Fabric (2025-05-10)
++ Fabric:
+A port of 2.0.3 of Forge to Fabric with some changes:
+A different optimization system (recommend Starlight & Lithium).
+Improved Stealth System (will be added with the Forge version shortly).
+
++ Forge:
+- Improved Stealth System.
+
 ### v2.0.3 for 1.20.1 (2025-05-02)
 - Bug Fix for Server Side
 
