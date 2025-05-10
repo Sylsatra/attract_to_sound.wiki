@@ -144,49 +144,65 @@ The mod simulates how blocks can dampen or “muffle” sound, affecting how far
 - The detection range for mobs to spot a player is dynamically calculated based on:
   - The player’s stance: **standing**, **sneaking**, or **crawling**.
   - The player’s camouflage: matching armor and nearby blocks.
+  - Additional config options (see below) can further influence detection, such as lighting, movement, and distance scaling.
 
 - For each stance, there are two configuration values:
-  - **Base detection range** (e.g., `standingDetectionRange`)
-  - **Camouflaged detection range** (e.g., `standingDetectionRangeCamouflage`)
+  - **Base detection range** (e.g., `standingDetectionRange`, `sneakDetectionRange`, `crawlDetectionRange`)
+  - **Camouflaged detection range** (e.g., `standingDetectionRangeCamouflage`, `sneakDetectionRangeCamouflage`, `crawlDetectionRangeCamouflage`)
 
-- The actual detection range is interpolated between these two values based on how well the player matches a camouflage set.
+- The actual detection range is smoothly interpolated between these two values based on how well the player matches a camouflage set (armor and blocks).
 
 #### Camouflage System (How It Really Works)
 
 - **Camouflage Sets:**  
   Defined in `camouflageSets` as:  
-  `color;helmet;chestplate;leggings;boots[;block1;block2;...]`
+  `color;helmet;chestplate;leggings;boots[;block1;block2;...]`  
+  - `color` is a hex color for dyed leather or a custom identifier.
+  - The four armor pieces are specified by item ID.
+  - Any number of block IDs can be listed after the armor pieces.
+
 - For camouflage to apply, the player must:
   - Wear all four armor pieces that match a set (by item ID and color).
-  - Optionally, be adjacent to at least two matching blocks from the set (for best effect).
-
-- **Standing/Sneaking:**  
-  - If fully camouflaged (armor + at least two adjacent matching blocks), detection range is set to the camouflaged value.
-  - If partially camouflaged, the detection range is interpolated between the base and camouflaged values based on the number of matching blocks.
-  - If not camouflaged, the base detection range is used.
-
-- **Crawling:**  
-  - Camouflage is only considered if the player is crawling (swimming pose or special crawl tag).
-  - The system checks for matching armor and adjacent blocks as above.
+  - Optionally, be adjacent to one or more matching blocks from the set (up to 6 directions: above, below, north, south, east, west).
 
 - **Partial Camouflage:**  
-  - The more matching blocks adjacent to the player, the closer the detection range is to the camouflaged value.
-  - If the player is only partially camouflaged (e.g., only armor matches, or only one block matches), the benefit is reduced.
+  - If `camouflagePartialMatching` is enabled, partial benefits are granted for each matching armor piece and adjacent block.
+  - The more matches, the closer the detection range gets to the camouflaged value.
+  - The weights for armor and block matches are set with `camouflageArmorPieceWeight` and `camouflageBlockMatchWeight`.
+
+- **Standing/Sneaking/Crawling:**  
+  - Each stance has its own base and camouflaged detection range.
+  - Crawling gives the highest stealth bonus when combined with matching blocks.
+  - Detection range is calculated using quadratic scaling for block matches (more matching blocks = much stronger effect).
+
+- **Advanced Options:**
+  - `camouflageColorSimilarityWeight` and `camouflageColorSimilarityThreshold` allow for color-based matching (e.g., similar shades of green).
+  - `camouflageDistanceScaling` and related options can reduce camouflage effectiveness at a distance.
+  - Movement penalties (`camouflageMovementPenalty`, `camouflageSprintingPenalty`, `camouflageWalkingPenalty`) can increase detection range if the player is moving.
 
 #### Example
 
-- If a player is sneaking, wearing a full green wool armor set, and is next to two green wool blocks, their detection range will be minimized.
-- If only the armor matches, or only one block matches, their detection range will be higher.
+- If a player is sneaking, wearing a full green wool armor set, and is next to four green wool blocks, their detection range will be minimized.
+- If only the armor matches, or only one block matches, their detection range will be higher (but still lower than the base value if partial matching is enabled).
 
 #### Parameters
 
 - `baseDetectionRange`, `sneakDetectionRange`, `crawlDetectionRange`, `standingDetectionRange`:  
-  The default detection ranges for each stance.
+  Default detection ranges for each stance.
 - `sneakDetectionRangeCamouflage`, `crawlDetectionRangeCamouflage`, `standingDetectionRangeCamouflage`:  
-  The minimum detection ranges when fully camouflaged.
+  Minimum detection ranges when fully camouflaged.
 - `camouflageSets`:  
   List of valid camouflage combinations (armor + optional blocks).
-
+- `camouflagePartialMatching`:  
+  Enables partial camouflage effects.
+- `camouflageArmorPieceWeight`, `camouflageBlockMatchWeight`:  
+  Set the relative importance of armor and blocks in the camouflage calculation.
+- `camouflageColorSimilarityWeight`, `camouflageColorSimilarityThreshold`:  
+  Allow for color-based camouflage matching.
+- `camouflageDistanceScaling`, `camouflageDistanceMax`, `camouflageDistanceMinEffectiveness`:  
+  Adjust camouflage effectiveness based on distance.
+- `camouflageMovementPenalty`, `camouflageSprintingPenalty`, `camouflageWalkingPenalty`:  
+  Penalties for being detected while moving.
 ### 6. Integrations
 - `enableVoiceChatIntegration`: Toggle Simple Voice Chat detection.
 - `voiceChatWhisperRange`, `voiceChatNormalRange`, `voiceChatWeight`: Voice chat sound parameters.
