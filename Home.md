@@ -2,7 +2,7 @@
 
 > **Bring Realistic Sound Detection and Enhanced Mob AI to Minecraft!**
 
-Welcome to the official wiki for the **Attract to Sound** mod. This mod introduces a sophisticated sound detection system for Minecraft Forge, making hostile mobs react realistically to the noises you create—walking, breaking blocks, talking in voice chat, firing guns, and much more. Perfect for players seeking a more immersive, challenging, or stealth-focused experience.
+Welcome to the official wiki for the **Attract to Sound** mod. This mod introduces a sophisticated sound detection system for Minecraft Forge & Fabric, making hostile mobs react realistically to the noises you create—walking, breaking blocks, talking in voice chat, firing guns, and much more. Perfect for players seeking a more immersive, challenging, or stealth-focused experience.
 
 ---
 
