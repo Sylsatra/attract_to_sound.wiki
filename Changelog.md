@@ -6,6 +6,9 @@ Stay up to date with the latest changes, improvements, and fixes in **Attract to
 
 ## Recent Releases
 
+### v2.0.5 for 1.20.1 Forge and Fabric (2025-05-13)
+- Fix the bug where the weight value did not change according to the range of the tacz attachment!
+
 ### v2.0.4 for 1.20.1 Forge and Fabric (2025-05-10)
 + Fabric:
 A port of 2.0.3 of Forge to Fabric with some changes:
