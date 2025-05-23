@@ -11,7 +11,7 @@ Welcome to the official wiki for the **Attract to Sound** mod. This mod introduc
 - **Realistic Sound-Based Mob AI:** Hostile mobs hunt sources of noise, including player actions, block interactions, and more.
 - **Configurable Sound Detection:** Fine-tune how far and how strongly mobs are attracted to different sounds.
 - **Voice Chat Integration:** With [Simple Voice Chat](https://modrinth.com/mod/simple-voice-chat), mobs can detect your real voice.
-- **TacZ Gun Integration:** Gunshots and reloads (with [TacZ Guns](https://www.curseforge.com/minecraft/mc-mods/tacz-guns)) create powerful sound events.
+- **TacZ Gun Integration:** Gunshots and reloads (with [TacZ Guns](https://www.curseforge.com/minecraft/mc-mods/timeless-and-classics-zero)) create powerful sound events.
 - **Sound Muffling Blocks:** Use wool, glass, and custom blocks to soundproof areas.
 - **Advanced Mob Grouping & Pathfinding:** Mobs investigate in groups, follow leaders, and use smart edge detection.
 - **Dynamic Camouflage System:** Blend in with your environment using dyed armor and matching blocks for stealth gameplay.
@@ -46,8 +46,8 @@ Welcome to the official wiki for the **Attract to Sound** mod. This mod introduc
 ## 🆘 Need Help?
 
 - Check the [FAQ](./FAQ) for common questions.
-- For bug reports or feature requests, visit the issue tracker on [CurseForge](https://www.curseforge.com/minecraft/mc-mods/attract-to-sound/issues) or [Modrinth](https://modrinth.com/mod/attract-to-sound/issues).
-- Join the community (Discord link if available) for discussion and support.
+- For bug reports or feature requests, visit the issue tracker on [Github](https://github.com/Sylsatra/attract_to_sound/issues).
+- Join the community (I'm still working on creating a server) for discussion and support.
 
 ---
 
