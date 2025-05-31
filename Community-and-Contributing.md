@@ -7,10 +7,10 @@ Join the **Attract to Sound** community! Whether you want to report bugs, sugges
 ## 🌐 Community & Support
 
 - **Issue Trackers:**
-    - [CurseForge Issues Page](<Your CurseForge Issue Tracker Link>) *(replace with actual link)*
-    - [Modrinth Issues Page](<Your Modrinth Issue Tracker Link>) *(replace with actual link)*
+    - [CurseForge Issues Page](https://github.com/Sylsatra/attract_to_sound/issues)
+    - [Modrinth Issues Page](https://github.com/Sylsatra/attract_to_sound/issues)
 - **Discord Server:**
-    - [Join our Discord](<Your Discord Link>) *(add if available)*
+    - [Work on progress](<Your Discord Link>)
 - **Wiki & Documentation:**
     - Browse this GitHub Wiki for in-depth guides, tips, and troubleshooting.
 
