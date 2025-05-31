@@ -1,4 +1,3 @@
-```markdown
 # 🔊 Attract to Sound
 
 > **Bring Realistic Sound Detection and Enhanced Mob AI to Minecraft!**
@@ -59,4 +58,4 @@ Welcome to the official wiki for the **Attract to Sound** mod. This mod transfor
 ---
 
 _Experience Minecraft mobs like never before—make some noise… and see who comes running!_ 🎶🧟‍♂️
-```
+
