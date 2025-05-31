@@ -255,3 +255,4 @@ If you use any gun mod other than TacZ (e.g., Scorched Guns, Musket Mod, MrCrayf
 
 *For more advanced integration (e.g., tying into other mods’ AI hooks), see [[Integrations](https://github.com/Sylsatra/attract_to_sound/wiki/Integrations)]. For detailed configuration options, refer to the [[Configuration Guide](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration)]*
 
+```
