@@ -351,5 +351,5 @@ In addition to the firearms and voice/animation mods above, Attract to Sound can
    * Increase `[COMMON.general] → scanCooldownTicks` (e.g., from 25 → 50) and/or reduce `maxSoundsTracked` to prevent TPS drops.
 
 ---
-**Reminder**: For detailed configuration of every parameter (ranges, weights, muffling blocks, camouflage, etc.), see the [Configuration Guide](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration). If you still run into trouble, check the [FAQ](https://github.com/Sylsatra/attract_to_sound/wiki/FAQ) or open an issue on GitHub.
+** Reminder **: For detailed configuration of every parameter (ranges, weights, muffling blocks, camouflage, etc.), see the [Configuration Guide](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration). If you still run into trouble, check the [FAQ](https://github.com/Sylsatra/attract_to_sound/wiki/FAQ) or open an issue on GitHub.
 ---
