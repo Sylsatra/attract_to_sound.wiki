@@ -1,257 +1,909 @@
+Below is a **revised, fully consolidated** configuration guide. It removes duplicated sections, groups related settings together, and adds the “Mob Profiles” section that was previously missing. You can copy-paste this straight into your GitHub Wiki or markdown file.
+
+---
+
 # ⚙️ Configuration Guide
 
-The **Attract to Sound** mod is highly configurable, allowing you to tailor mob AI, sound detection, muffling, camouflage, integrations, and more to your preferences. This guide explains the configuration file structure and key options, with tips for both beginners and advanced users.
+The **Attract to Sound** mod is highly configurable. In this guide, you’ll find every configuration section—cleanly organized—so that you can tailor mob AI, sound detection, muffling, camouflage/stealth, integrations, and special mob profiles to your liking.
 
 ---
 
 ## 📄 Where to Find the Config File
 
-- The main config file is: `config/soundattract-common.toml`
-- Open this file in a text editor (while Minecraft is closed) to make changes.
-- Each option is documented with comments in the file for easy reference.
+* **Location:**
+
+  ```
+  config/soundattract-common.toml
+  ```
+* **How to Edit:**
+
+  1. Quit Minecraft (ensure the game is fully closed).
+  2. Open `soundattract-common.toml` in a text editor (VS Code, Notepad++, etc.).
+  3. Edit the values as desired, save the file, and restart Minecraft.
+* **Inline Documentation:**
+  Every option in the TOML is commented. Before changing any value, read its inline comment in the file for tips on valid ranges and usage.
 
 ---
 
-## 🗂️ Configuration Sections
+## 🗂️ Configuration Overview
 
-### 1. General AI Settings
-- `debugLogging`: Enable detailed logs for troubleshooting.
-- `soundLifetimeTicks`: How long (in ticks) a sound remains interesting (20 ticks = 1 second).
-- `scanCooldownTicks`: How often (in ticks) mobs scan for new sounds (scales with TPS).
-- `minTpsForScanCooldown` / `maxTpsForScanCooldown`: TPS bounds for scan cooldown scaling.
-- `arrivalDistance`: Distance (in blocks) at which a mob is considered to have reached the sound.
-- `mobMoveSpeed`: Speed modifier for mobs moving toward a sound.
-- `soundSwitchRatio`: How easily mobs switch between sound targets.
-
-### 2. Mob & Grouping Settings
-- `attractedEntities`: List of mobs that will be attracted to sounds (e.g., `["minecraft:zombie", "modid:custom_mob"]`).
-- `edgeMobSmartBehavior`: Experimental feature for smarter mob group edge detection.
-- `groupDistance`, `maxLeaders`, `maxGroupSize`, `leaderSpacingMultiplier`: Control group AI and leader behavior.
-
-### 3. Mob Group AI: Roles & Smart Edge Behavior
-
-The Attract to Sound mod implements a group AI system where mobs coordinate to investigate sounds. The system is designed to mimic realistic group hunting and scouting behaviors.
-
-#### **Roles in a Mob Group**
-
-- **Leader**
-  - The leader is the central decision-maker in a group, usually the first mob to detect a sound.
-  - Only the leader actively scans for and chooses which sound to pursue using the AttractionGoal.
-  - The leader’s position is tracked; if the leader dies or is lost, a new leader is elected from the group.
-  - The leader can receive “relayed” sound events from edge mobs (see below), allowing the group to react to sounds outside the leader’s immediate range.
-  - The leader’s movement and sound pursuit are mirrored by the group.
-
-- **Follower**
-  - Followers do not seek sounds directly. Instead, they use the FollowLeaderGoal to track and follow the leader’s movements.
-  - Followers maintain formation and spacing, adjusting position dynamically based on group configuration.
-  - If a follower loses its leader (e.g., due to obstacles or distance), it may become an deserter.
-
-- **Edge Mob**
-  - Edge mobs are followers identified as being on the outer boundary of the group.
-  - With Smart Edge AI enabled, edge mobs are responsible for:
-    - Scouting for new sounds on the group’s periphery.
-    - Relaying detected sound events back to the leader, even if the leader cannot hear them directly.
-    - Returning to the leader if they become separated or if their relay mission ends.
-    - Acting as scouts, edge mobs can temporarily break formation to investigate or “ping” new sound sources, increasing group awareness and responsiveness.
-  - Edge mobs are dynamically determined based on position within the group and group structure.
-
-- **Deserter**
-  - If a mob is no longer assigned to a group (e.g., it gets too far away or the group disperses), it becomes a deserter.
-  - Deserters may attempt to return to the group or act independently until reassigned.
-
-#### **How Smart Edge AI Actually Works**
-
-With Smart Edge AI enabled, the group’s response to sound is inspired by realistic scouting and communication:
-
-- **Edge Mob as Scout:**  
-  When a sound is detected on the group’s periphery, an edge mob is sent to investigate. This edge mob is expected to return to the leader after a short delay (the “reporting window”).
-
-- **Delayed Relay Mechanism:**  
-  - If the edge mob returns to the group/leader within the allotted time, it “reports back” and the leader will NOT lead the group to the sound source. This simulates a scout returning with information that the sound was not a threat or was not interesting.
-  - If the edge mob does NOT return (e.g., it is distracted, defeated, or otherwise fails to report), the leader assumes something important or dangerous happened. The leader then decides to lead the entire group directly to the sound source to investigate or respond.
-
-- **Leader Decision Logic:**  
-  The leader only pursues relayed sound events if the scout does not return in time. This creates a dynamic where the group’s response is not immediate, but context-aware and based on the outcome of the edge mob’s scouting mission.
-
-- **Technical Details:**  
-  - This behavior is managed by a delayed relay system (`DelayedRelay` in `AttractionGoal.java`).
-  - Edge mobs trigger a relay event, and a timer is started.
-  - If the relay is not cancelled (i.e., the edge mob fails to report back), the leader receives the sound relay and acts.
-  - If the relay is cancelled (the mob returns), the leader ignores the sound event.
+1. [[General AI & Sound Settings](https://chatgpt.com/g/g-p-683a6784c77481919bfc82992337340c-wiki2-0/c/683a686e-adcc-8012-986c-d12a472e2016#1-general-ai--sound-settings)](#1-general-ai--sound-settings)
+2. [[Mob & Group AI Settings](https://chatgpt.com/g/g-p-683a6784c77481919bfc82992337340c-wiki2-0/c/683a686e-adcc-8012-986c-d12a472e2016#2-mob--group-ai-settings)](#2-mob--group-ai-settings)
+3. [[Mob Profiles](https://chatgpt.com/g/g-p-683a6784c77481919bfc82992337340c-wiki2-0/c/683a686e-adcc-8012-986c-d12a472e2016#3-mob-profiles)](#3-mob-profiles)
+4. [[Sound Properties](https://chatgpt.com/g/g-p-683a6784c77481919bfc82992337340c-wiki2-0/c/683a686e-adcc-8012-986c-d12a472e2016#4-sound-properties)](#4-sound-properties)
+5. [[Muffling & Block Settings](https://chatgpt.com/g/g-p-683a6784c77481919bfc82992337340c-wiki2-0/c/683a686e-adcc-8012-986c-d12a472e2016#5-muffling--block-settings)](#5-muffling--block-settings)
+6. [[Stealth & Detection Settings](https://chatgpt.com/g/g-p-683a6784c77481919bfc82992337340c-wiki2-0/c/683a686e-adcc-8012-986c-d12a472e2016#6-stealth--detection-settings)](#6-stealth--detection-settings)
+7. [[Integrations](https://chatgpt.com/g/g-p-683a6784c77481919bfc82992337340c-wiki2-0/c/683a686e-adcc-8012-986c-d12a472e2016#7-integrations)](#7-integrations)
+8. [[🛠️ Advanced Customization & Quick Reference](https://chatgpt.com/g/g-p-683a6784c77481919bfc82992337340c-wiki2-0/c/683a686e-adcc-8012-986c-d12a472e2016#8-%F0%9F%9B%A0%EF%B8%8F-advanced-customization--quick-reference)](#8-🛠️-advanced-customization--quick-reference)
+9. [[📝 Example Config Snippets](https://chatgpt.com/g/g-p-683a6784c77481919bfc82992337340c-wiki2-0/c/683a686e-adcc-8012-986c-d12a472e2016#9-%F0%9F%93%9D-example-config-snippets)](#9-📝-example-config-snippets)
+10. [[🆘 Troubleshooting](https://chatgpt.com/g/g-p-683a6784c77481919bfc82992337340c-wiki2-0/c/683a686e-adcc-8012-986c-d12a472e2016#10-%F0%9F%86%98-troubleshooting)](#10-🆘-troubleshooting)
 
 ---
 
-**Summary Table (Smart Edge AI Roles)**
+## 1 General AI & Sound Settings
 
-| Role      | What it Does                                      | What’s Unique with Smart Edge AI         |
-|-----------|---------------------------------------------------|------------------------------------------|
-| Leader    | Directs group, chooses where to move               | Waits for scout (edge mob) to report; only moves group to sound if scout does not return |
-| Edge Mob  | Sent as scout to check out new sounds              | If returns, group stays; if not, group moves to sound (delayed relay/report system) |
-| Follower  | Follows the leader, stays in formation             | No change                                |
-| Deserter  | Separated from group, tries to rejoin              | No change                                |
+> **Located under** `[COMMON.general]` (pushed at the top of `soundattract-common.toml`).
 
----
+* **`debugLogging`** (boolean)
 
-### 4. Muffling & Block Settings
+  * Default: `false`
+  * Enable this to output detailed AI decision logs (sound scans, raycasts, group logic).
 
-The mod simulates how blocks can dampen or “muffle” sound, affecting how far and how strongly mobs can detect noises. This is useful for stealth gameplay and building defensive structures.
+* **`enableRaycastCache`** (boolean)
 
-#### **How Muffling Works**
+  * Default: `true`
+  * Cache line-of-sight & muffling raycasts to reduce repeated block scans. Disable only if you see incorrect sound obstruction behavior.
 
-- When a sound is produced, the mod traces a line (raycast) from the sound source to each mob within range.
-- At each step along this line, it checks for muffling blocks (like wool, solid blocks, or any custom blocks you specify).
-- Each muffling block reduces the sound’s range and weight (intensity) based on its type and your configuration.
-- If enough muffling is present, the sound may be completely blocked before reaching the mob.
+* **`soundLifetimeTicks`** (int)
 
-#### **Parameters Explained**
+  * Default: `600` (30 seconds)
+  * How long (in ticks) a sound event remains “active” for mobs to detect.
 
-- `mufflingAreaRadius`:
-  Controls how many blocks around the direct line between sound and mob are checked for muffling.
-  - `0` = check only the direct path (1x1x1 block at each step).
-  - `1` = check a 3x3x3 area at every step (the block on the line and all blocks within 1 block in every direction).
-  - Higher values = check larger cubes, making muffling more effective but using more resources.
-  
-  Increasing `mufflingAreaRadius` makes the muffling scan more “forgiving” and realistic, since it will detect muffling blocks that are near—but not exactly on—the direct path between sound and mob. This is especially useful for thick walls, floors, or when sound might “leak” around corners.
+* **`scanCooldownTicks`** (int)
 
-  *Performance note*: Higher values will increase CPU usage, since more blocks are checked at every step of the ray.
+  * Default: `25`
+  * Minimum number of ticks between sound scans for each mob. Larger → less CPU but slower reaction.
 
-- `woolMufflingEnabled`, `solidMufflingEnabled`, etc.:
-  Enable or disable muffling for specific block types (wool, solid, custom, etc.).
+* **`minTpsForScanCooldown`** (double)
 
-- `customWoolBlocks`, `customSolidBlocks`, etc.:
-  Specify additional block IDs to be treated as muffling blocks (e.g., modded blocks).
+  * Default: `15.0`
+  * If server TPS drops below this, `scanCooldownTicks` is automatically **increased** to alleviate CPU load.
 
-- `woolBlockRangeReduction`, `woolBlockWeightReduction`, etc.:
-  Set how much each block type reduces the detection range and sound intensity. Higher values mean stronger muffling.
+* **`maxTpsForScanCooldown`** (double)
 
-#### **Muffling Scan Logic**
+  * Default: `19.0`
+  * If TPS rises above this, `scanCooldownTicks` is automatically **decreased** (down to the defined minimum).
 
-- For every sound event, the mod “raycasts” from the sound source to each mob.
-- At each step along the ray, it checks a small area (defined by `mufflingAreaRadius`) for muffling blocks.
-- Each detected muffling block applies its reduction to the sound’s range and weight.
-- If the sound’s range or weight drops to zero before reaching the mob, the mob will not detect the sound.
+* **`arrivalDistance`** (double)
 
-#### **Tips**
+  * Default: `6.0`
+  * Distance (in blocks) at which a mob is considered to have “reached” its sound target.
 
-- Use more muffling blocks in walls or floors to reduce mob detection.
-- Increasing `mufflingAreaRadius` makes muffling more effective but may slightly impact performance on large servers.
-- You can add modded blocks to the muffling lists for custom stealth setups.
+* **`mobMoveSpeed`** (double)
 
-### 5. Detection & Camouflage
+  * Default: `1.0`
+  * Base speed multiplier for mobs moving toward a sound. (1.0 = vanilla speed; 2.0 = twice as fast, etc.)
 
-#### How Detection Range is Calculated
+* **`maxSoundsTracked`** (int)
 
-- The detection range for mobs to spot a player is dynamically calculated based on:
-  - The player’s stance: **standing**, **sneaking**, or **crawling**.
-  - The player’s camouflage: matching armor and nearby blocks.
-  - Additional config options (see below) can further influence detection, such as lighting, movement, and distance scaling.
-
-- For each stance, there are two configuration values:
-  - **Base detection range** (e.g., `standingDetectionRange`, `sneakDetectionRange`, `crawlDetectionRange`)
-  - **Camouflaged detection range** (e.g., `standingDetectionRangeCamouflage`, `sneakDetectionRangeCamouflage`, `crawlDetectionRangeCamouflage`)
-
-- The actual detection range is smoothly interpolated between these two values based on how well the player matches a camouflage set (armor and blocks).
-
-#### Camouflage System (How It Really Works)
-
-- **Camouflage Sets:**  
-  Defined in `camouflageSets` as:  
-  `color;helmet;chestplate;leggings;boots;block1;block2;...`  
-  - `color` is a hex color for dyed leather or a custom identifier.
-  - The four armor pieces are specified by item ID.
-  - Any number of block IDs can be listed after the armor pieces.
-
-- For camouflage to apply, the player must:
-  - Wear all four armor pieces that match a set (by item ID and color).
-  - Optionally, be adjacent to one or more matching blocks from the set (up to 6 directions: above, below, north, south, east, west).
-
-- **Partial Camouflage:**  
-  - If `camouflagePartialMatching` is enabled, partial benefits are granted for each matching armor piece and adjacent block.
-  - The more matches, the closer the detection range gets to the camouflaged value.
-  - The weights for armor and block matches are set with `camouflageArmorPieceWeight` and `camouflageBlockMatchWeight`.
-
-- **Standing/Sneaking/Crawling:**  
-  - Each stance has its own base and camouflaged detection range.
-  - Crawling gives the highest stealth bonus when combined with matching blocks.
-  - Detection range is calculated using quadratic scaling for block matches (more matching blocks = much stronger effect).
-
-- **Advanced Options:**
-  - `camouflageColorSimilarityWeight` and `camouflageColorSimilarityThreshold` allow for color-based matching (e.g., similar shades of green).
-  - `camouflageDistanceScaling` and related options can reduce camouflage effectiveness at a distance.
-  - Movement penalties (`camouflageMovementPenalty`, `camouflageSprintingPenalty`, `camouflageWalkingPenalty`) can increase detection range if the player is moving.
-
-#### Example
-
-- If a player is sneaking, wearing a full green wool armor set, and is next to four green wool blocks, their detection range will be minimized.
-- If only the armor matches, or only one block matches, their detection range will be higher (but still lower than the base value if partial matching is enabled).
-
-#### Parameters
-
-- `baseDetectionRange`, `sneakDetectionRange`, `crawlDetectionRange`, `standingDetectionRange`:  
-  Default detection ranges for each stance.
-- `sneakDetectionRangeCamouflage`, `crawlDetectionRangeCamouflage`, `standingDetectionRangeCamouflage`:  
-  Minimum detection ranges when fully camouflaged.
-- `camouflageSets`:  
-  List of valid camouflage combinations (armor + optional blocks).
-- `camouflagePartialMatching`:  
-  Enables partial camouflage effects.
-- `camouflageArmorPieceWeight`, `camouflageBlockMatchWeight`:  
-  Set the relative importance of armor and blocks in the camouflage calculation.
-- `camouflageColorSimilarityWeight`, `camouflageColorSimilarityThreshold`:  
-  Allow for color-based camouflage matching.
-- `camouflageDistanceScaling`, `camouflageDistanceMax`, `camouflageDistanceMinEffectiveness`:  
-  Adjust camouflage effectiveness based on distance.
-- `camouflageMovementPenalty`, `camouflageSprintingPenalty`, `camouflageWalkingPenalty`:  
-  Penalties for being detected while moving.
-### 6. Integrations
-- `enableVoiceChatIntegration`: Toggle Simple Voice Chat detection.
-- `voiceChatWhisperRange`, `voiceChatNormalRange`, `voiceChatWeight`: Voice chat sound parameters.
-- `enableTaczIntegration`: Toggle TacZ gun sound detection.
-- `taczReloadRange`, `taczReloadWeight`, `taczShootRange`, `taczShootWeight`: TacZ sound parameters.
-- `taczGunShootDecibels`: List of TacZ gun shoot decibel levels (`soundId;decibel`).
-- `taczAttachmentReductions`: TacZ gun attachment decibel reductions (`soundId;reduction`).
-- `parcoolAnimatorSounds`: Parcool animator sound configs (`AnimatorClass;soundId;range;weight;volume;pitch`).
+  * Default: `10`
+  * Maximum number of concurrent “active” sounds any single mob can track.
 
 ---
 
-## 🛠️ Advanced Customization & Quick Reference
+## 2 Mob & Group AI Settings
 
-Take your **Attract to Sound** experience to the next level! This section provides a high-level summary and quick-access tuning tips for power users, server admins, and modpack creators.
+> **Located under** `[COMMON.mobAI]` in `soundattract-common.toml`.
 
-**Note:** All advanced options, performance, and compatibility tips below are already explained in detail above. Use this section as a cheat sheet or for quick reminders.
+### 2.1 Basic Mob Interaction
 
-### ⚙️ Fine-Tuning AI & Sound Logic
-- `soundLifetimeTicks`: How long (ticks) a sound remains active.
-- `scanCooldownTicks`: How often mobs scan for sounds.
-- `arrivalDistance`: How close mobs need to get to a sound source to consider it 'reached'.
-- `mobMoveSpeed`: Speed multiplier for pursuing mobs.
-- `soundSwitchRatio`: Controls how easily mobs change targets between competing sounds.
+* **`attractedEntities`** (string list)
 
-### 🧱 Muffling & Block Effects
-- Adjust muffling strength for each block type (wool, solid, thin, liquid, etc.) using the relevant config options.
-- Add or remove block IDs to customize which blocks act as mufflers.
-- Experiment with different muffling radii for creative stealth builds.
+  * Default (example):
 
-### 🥷 Camouflage & Stealth Tweaks
-- Create new camouflage sets with custom armor and block combinations.
-- Adjust detection ranges for standing, sneaking, and crawling stances.
-- Fine-tune how much camouflage reduces detection (see parameters and logic above).
+    ```toml
+    attractedEntities = [
+      "minecraft:zombie",
+      "minecraft:skeleton"
+    ]
+    ```
+  * List of mob registry names (`modid:entity_name`) that will react to sound events.
 
-### 🧩 Mod Compatibility & Extensions
-- Add support for new mobs, blocks, and sounds from other mods by editing the config lists.
-- Integrate with additional mods by specifying their IDs in the appropriate config fields.
-- For code-level integration, see the mod’s Java classes (e.g., `SoundAttractMod.java`, `SoundAttractionEvents.java`, `ai/AttractionGoal.java`).
+* **`specialMobProfilesRaw`** (string list)
 
-### 🚀 Performance Tuning
-- Lower scan rates or reduce the number of attracted entities for better server TPS.
-- Use sound whitelists to limit which sounds are processed.
+  * See section **3. Mob Profiles** below for how to define each profile entry.
+
+### 2.2 Group AI Core Settings
+
+* **`maxGroupSize`** (int)
+
+  * Default: `64`
+  * Maximum number of mobs allowed in a single group.
+
+* **`leaderGroupRadius`** (double)
+
+  * Default: `64.0`
+  * When a leader is elected, all mobs within this radius (blocks) are eligible to join as group members.
+
+* **`groupDistance`** (double)
+
+  * Default: `128.0`
+  * Two mobs farther apart than this distance cannot belong to the same group.
+
+* **`leaderSpacingMultiplier`** (double)
+
+  * Default: `1.0`
+  * Multiplier that affects how far apart leader positions can be when multiple groups form near one another.
+
+* **`numEdgeSectors`** (int)
+
+  * Default: `8`
+  * The circle around a leader is divided into this many “sectors.” Each sector’s outermost member becomes an **edge mob** (if `edgeMobSmartBehavior = true`).
+
+* **`groupAssignInterval`** (int)
+
+  * Default: `200`
+  * How often (in ticks) `MobGroupManager.updateGroups()` runs to recalculate which mobs belong to which groups. Lower = more responsive but higher CPU.
+
+* **`maxLeaders`** (int)
+
+  * Default: `16`
+  * Maximum number of allowed group leaders on the server simultaneously.
+
+* **`edgeMobSmartBehavior`** (boolean)
+
+  * Default: `false`
+  * When `true`, **edge mobs** will act as scouts:
+
+    1. They detect peripheral sounds and start a “delayed relay.”
+    2. If the edge mob returns within the relay window, the leader ignores that sound.
+    3. If the edge mob fails to return (distracted/dead), the leader **then** leads the entire group to investigate.
 
 ---
 
-## 📝 Example Config Snippets
+## 3 Mob Profiles
 
-**Add Modded Mobs:**
+> **Located under** `[COMMON.mobAI]` → `specialMobProfilesRaw` in `soundattract-common.toml`.
+
+Use **Mob Profiles** to override default sound/detection settings for specific subtypes of mobs (e.g., “Alpha” variants or any entity with custom NBT tags).
+
+Each entry in `specialMobProfilesRaw` must be a string with **five semicolon-separated parts**:
+
+```
+"profileName;mobId;nbtMatcher;soundOverrides;detectionOverrides"
+```
+
+1. **`profileName`**
+
+   * A unique name for this profile (e.g., `AlphaZombie`, `FastPiglin`).
+   * This is only for your own reference—they do not appear in-game.
+
+2. **`mobId`**
+
+   * The mob’s registry name (e.g., `minecraft:zombie`, `alexsmobs:grizzly_bear`).
+   * Use `"*"` or leave blank to match any mob if you include a specific NBT matcher.
+
+3. **`nbtMatcher`**
+
+   * An optional NBT filter in JSON form (e.g., `"{IsAlpha:1b}"`).
+   * Leave empty if you do not need NBT-based filtering.
+
+4. **`soundOverrides`** (comma-separated)
+
+   * A list of custom sound entries to override the default sound detection for this mob profile.
+   * Format per-entry:
+
+     ```
+     soundId:range:weight
+     ```
+   * `soundId` must be in your `soundIdWhitelist`.
+   * `range` = detection range (double), `weight` = sound intensity (double).
+   * Multiple overrides separated by commas (no spaces).
+
+5. **`detectionOverrides`** (comma-separated)
+
+   * A list of per-stance detection ranges (overrides default base/camouflaged values).
+   * Format per-entry:
+
+     ```
+     stanceName:rangeValue
+     ```
+   * `stanceName` can be `standing`, `sneaking`, or `crawling`.
+   * Example: `standing:50.0,sneaking:25.0,crawling:10.0`.
+
+### 3.1 Example Mob Profiles
+
 ```toml
+specialMobProfilesRaw = [
+  # A stronger “Alpha Zombie” that hears player.hurt at 2× distance, but only applies to zombies with NBT {IsAlpha:1b}
+  "AlphaZombie;minecraft:zombie;{IsAlpha:1b};minecraft:entity.player.hurt:60.0:3.0;minecraft:entity.player.death:50.0:4.0;standing:80.0,sneaking:40.0,crawling:20.0",
+  
+  # A generic “StealthPiglin” (all piglins) that ignores most sounds, but hears barrel open at very close range
+  "StealthPiglin;minecraft:piglin;;minecraft:block.barrel.open:15.0:1.0;;"
+]
+```
+
+> **Note:**
+>
+> * If you leave `soundOverrides` or `detectionOverrides` empty, just put two semicolons in a row (`;;`).
+> * You can define as many profiles as you want—each one must be a distinct string entry in the list.
+
+---
+
+## 4 Sound Properties
+
+> **Located under** `[COMMON.soundProperties]` in `soundattract-common.toml`.
+
+* **`soundIdWhitelist`** (string list)
+
+  * Default (example): `["minecraft:block.lever.click", "minecraft:entity.player.hurt", ...]`
+  * All `soundId` strings you use in `specialMobProfilesRaw` or `rawSoundDefaults` must appear here.
+
+* **`rawSoundDefaults`** (string list)
+
+  * Default (example):
+
+    ```toml
+    rawSoundDefaults = [
+      "minecraft:block.anvil.land:30.0:2.0",
+      "minecraft:block.dispenser.dispense:20.0:1.5"
+    ]
+    ```
+  * Each entry is `"soundId:range:weight"`. Mobs will detect these sounds if nothing more specific is overridden.
+
+* **`minSoundLevelForPlayer`** (double)
+
+  * Default: `2.0`
+  * Minimum “weight” (sound intensity) for player-generated sounds to count.
+
+* **`minSoundLevelForMob`** (double)
+
+  * Default: `1.5`
+  * Minimum “weight” for mob-generated sounds (e.g., skeleton arrows, zombie footsteps).
+
+---
+
+## 5 Muffling & Block Settings
+
+> **Located under** `[COMMON.muffling]` in `soundattract-common.toml`.
+
+### 5.1 Core Muffling Parameters
+
+* **`enableBlockMuffling`** (boolean)
+
+  * Default: `true`
+  * If `false`, no blocks will reduce sound.
+
+* **`maxMufflingBlocksToCheck`** (int)
+
+  * Default: `50`
+  * Maximum number of “muffling blocks” checked per sound raycast before giving up (to prevent infinite loops).
+
+* **`mufflingFactorWool`** (double)
+
+  * Default: `1.0`
+  * How much each wool block reduces a sound’s effective range/weight. Higher = stronger dampening.
+
+* **`mufflingFactorSolid`** (double)
+
+  * Default: `2.0`
+  * How much each solid (non-transparent) block reduces sound.
+
+* **`mufflingFactorNonSolid`** (double)
+
+  * Default: `0.5`
+  * How much each “non-solid” (e.g., doors, trapdoors) block reduces sound.
+
+* **`mufflingFactorThin`** (double)
+
+  * Default: `0.3`
+  * How much “thin” blocks (e.g., iron bars, fences) reduce sound.
+
+* **`mufflingFactorLiquid`** (double)
+
+  * Default: `0.7`
+  * How much liquids (e.g., water, lava) reduce sound.
+
+* **`mufflingFactorAir`** (double)
+
+  * Default: `0.1`
+  * How much air (empty space) attenuates sound. Usually small.
+
+### 5.2 Custom Block Lists
+
+Add any modded blocks whose categories should count as mufflers. Use their resource names (`modid:block_name`).
+
+* **`customWoolBlocks`** (string list)
+
+  * Default: `[]`
+  * Example: `["moddedwool:blue_wool", "custommod:reinforced_wool"]`.
+
+* **`customSolidBlocks`** (string list)
+
+  * Default: `[]`
+  * Example: `["modid:reinforced_concrete", "anothermod:block_metal"]`.
+
+* **`customNonSolidBlocks`** (string list)
+
+  * Default: `[]`
+  * Example: `["modid:transparent_plastic", "anothermod:block_fence"]`.
+
+* **`customThinBlocks`** (string list)
+
+  * Default: `[]`
+  * Example: `["modid:thin_grate", "anothermod:block_bars"]`.
+
+* **`customLiquidBlocks`** (string list)
+
+  * Default: `[]`
+  * Example: `["modid:oil", "anothermod:poison_water"]`.
+
+* **`customAirBlocks`** (string list)
+
+  * Default: `[]`
+  * Rarely used—treat special “invisible barrier” or modded “air-like” blocks as mufflers.
+
+---
+
+## 6 Stealth & Detection Settings
+
+> **Located under** `[COMMON.stealth]` and its sub-sections in `soundattract-common.toml`.
+> We have four sub-categories here:
+>
+> 1. **General Stealth**
+> 2. **Player Stance Ranges**
+> 3. **Environmental Factors (Light, Weather, Env. Camouflage)**
+> 4. **Player Actions (Movement, Invisibility, Held-Item/Enchantment Penalties, Camouflage System)**
+
+### 6.1 General Stealth Mechanics
+
+* **`enableStealthMechanics`** (boolean)
+
+  * Default: `true`
+  * If `false`, mobs ignore visual stealth (only sound logic applies).
+
+* **`stealthCheckInterval`** (int)
+
+  * Default: `20`
+  * How often (in ticks) the server recalculates “can the mob see the player?” This is separate from sound scanning.
+
+* **`stealthGracePeriodTicks`** (int)
+
+  * Default: `40`
+  * If a player briefly breaks line-of-sight (e.g., ducking behind a pillar), the mob “remembers” visibility for this many ticks before completely forgetting the target.
+
+* **`minStealthDetectionRange`** (double)
+
+  * Default: `8.0`
+  * Minimum possible distance (in blocks) a mob can detect a fully camouflaged player+stance.
+
+* **`maxStealthDetectionRange`** (double)
+
+  * Default: `64.0`
+  * Maximum detection distance (in blocks) if the player is fully visible (no camouflage or stealth effects) and standing.
+
+---
+
+### 6.2 Player Stance Ranges
+
+These base values apply **before** any camouflage/movement/weather modifiers:
+
+* **`standingDetectionRangePlayer`** (double)
+
+  * Default: `32.0`
+  * Base range for a standing player (no camouflage).
+
+* **`sneakingDetectionRangePlayer`** (double)
+
+  * Default: `16.0`
+  * Base range for a sneaking (crouched) player.
+
+* **`crawlingDetectionRangePlayer`** (double)
+
+  * Default: `8.0`
+  * Base range for a crawling (shift+forward) player.
+
+---
+
+### 6.3 Environmental Factors
+
+#### 6.3.1 Light & Darkness
+
+* **`neutralLightLevel`** (int)
+
+  * Default: `8`
+  * Light level at which no brightness-based stealth bonus/penalty applies.
+  * When block light + sky light > this value → better visibility to mobs (range increases).
+  * When < this value → player is darker, easier to hide.
+
+* **`lightLevelSensitivity`** (double)
+
+  * Default: `0.1`
+  * How strongly light level affects detection range.
+  * Each 1 unit of light above `neutralLightLevel` multiplies detection by `(1 + lightLevelSensitivity)`; below → multiplies by `(1 - lightLevelSensitivity)`.
+
+* **`minLightFactor`** (double)
+
+  * Default: `0.5`
+  * The smallest multiplier allowed when in total darkness. Example: If light is 0, detection range is `base × minLightFactor`.
+
+* **`maxLightFactor`** (double)
+
+  * Default: `1.5`
+  * The largest multiplier allowed under very bright (e.g., sunlight) conditions.
+
+#### 6.3.2 Weather (Rain/Thunder)
+
+* **`rainStealthFactor`** (double)
+
+  * Default: `0.8`
+  * If the world is raining (anywhere within mob’s dimension), multiply final detection range by this (20% stealth).
+
+* **`thunderStealthFactor`** (double)
+
+  * Default: `0.6`
+  * If there is an active thunderstorm, multiply final detection range by this (40% stealth).
+
+#### 6.3.3 Environmental Camouflage (Color Matching)
+
+> Players can blend into foliage, stone, sand, or other biomes by wearing armor whose color matches the environment. This requires modded “environmental camouflage” settings.
+
+* **`enableEnvironmentalCamouflage`** (boolean)
+
+  * Default: `false`
+  * If `true`, the mod will sample nearby block colors and compare them to dyed armor.
+
+* **`environmentalCamouflageMaxEffectiveness`** (double)
+
+  * Default: `0.8`
+  * Maximum fraction (0–1) of the camouflage bonus if color matches perfectly.
+
+* **`environmentalCamouflageColorMatchThreshold`** (int)
+
+  * Default: `10`
+  * The maximum “color distance” (in RGB space) allowed to count as a match. Lower → stricter matching.
+
+* **`environmentalCamouflageOnlyDyedLeather`** (boolean)
+
+  * Default: `true`
+  * If `true`, only dyed leather armor pieces are considered for environmental camouflage. Otherwise, any armor with a custom model showing color is allowed.
+
+* **`customArmorColors`** (string list)
+
+  * Default: `[]`
+  * Format per entry: `"itemId;colorHex"` (e.g., `"alexsmobs:grizzly_fur:#A0522D"`).
+  * Defines additional blocks or items whose color is used in sampling.
+
+* **`envColorSampleRadius`** (int)
+
+  * Default: `5`
+  * Radius (in blocks) around the player to sample block colors (only within ±`envColorSampleYOffsetStart` to ±`envColorSampleYOffsetEnd`).
+
+* **`envColorSampleYOffsetStart`** (int)
+
+  * Default: `-1`
+  * How many blocks below the player’s eye level to start sampling.
+
+* **`envColorSampleYOffsetEnd`** (int)
+
+  * Default: `1`
+  * How many blocks above the player’s eye level to sample.
+
+* **`enableEnvironmentalMismatchPenalty`** (boolean)
+
+  * Default: `false`
+  * If enabled, wearing armor that **does not** match the sampled environment color applies a penalty (makes you easier to see).
+
+* **`environmentalMismatchPenaltyFactor`** (double)
+
+  * Default: `1.2`
+  * Multiplier to detection range if camouflage color is badly mismatched.
+
+* **`environmentalMismatchThreshold`** (int)
+
+  * Default: `20`
+  * If the color distance between armor and environment blocks exceeds this threshold, the mismatch penalty applies.
+
+---
+
+### 6.4 Player Actions & Camouflage System
+
+#### 6.4.1 Movement & Stationary
+
+* **`movementStealthPenalty`** (double)
+
+  * Default: `1.2`
+  * If the player’s horizontal speed ≥ `movementThreshold`, multiply detection range by this (harder to hide while moving).
+
+* **`stationaryStealthBonusFactor`** (double)
+
+  * Default: `0.8`
+  * If the player’s horizontal speed < `movementThreshold`, multiply detection range by this (easier to hide while standing still).
+
+* **`movementThreshold`** (double)
+
+  * Default: `0.003`
+  * Minimum horizontal velocity required to count as “moving.”
+
+#### 6.4.2 Invisibility
+
+* **`invisibilityStealthFactor`** (double)
+
+  * Default: `0.1`
+  * If the player has the vanilla `Invisibility` effect, multiply detection range by this (90% stealth).
+
+#### 6.4.3 Held-Item & Enchantment Penalties
+
+* **`enableHeldItemPenalty`** (boolean)
+
+  * Default: `true`
+  * If `true`, any non-empty item in the player’s main hand increases detectability.
+
+* **`heldItemPenaltyFactor`** (double)
+
+  * Default: `1.1`
+  * Multiplier to detection range if the player is holding any item (e.g., sword, pickaxe).
+
+* **`enableEnchantmentPenalty`** (boolean)
+
+  * Default: `true`
+  * If `true`, visibly enchanted armor or tools/weapons (without a conceal enchantment) multiply detection range.
+
+* **`armorEnchantmentPenaltyFactor`** (double)
+
+  * Default: `1.15`
+  * Per-piece multiplier if that armor piece is visibly enchanted. Stacked multiplicatively if multiple pieces.
+
+* **`heldItemEnchantmentPenaltyFactor`** (double)
+
+  * Default: `1.15`
+  * Multiplier if the held item is visibly enchanted (e.g., a diamond sword with Sharpness).
+
+#### 6.4.4 “Item Camouflage” (Armor-Only) – Simple Mode
+
+> This is a fallback if you don’t want to define full `camouflageSets`. Instead, you can list a group of armor-only IDs and grant a flat bonus if the player is wearing **all four**.
+
+* **`camouflageArmorItems`** (string list)
+
+  * Default: `[]`
+  * Example:
+
+    ```toml
+    camouflageArmorItems = [
+      "minecraft:leather_helmet",
+      "minecraft:leather_chestplate",
+      "minecraft:leather_leggings",
+      "minecraft:leather_boots"
+    ]
+    ```
+  * If the player is wearing exactly this full set of four items, they get a flat stealth bonus (no adjacent blocks needed).
+
+* **`requireFullSetForCamouflageBonus`** (boolean)
+
+  * Default: `false`
+  * If `true`, you must wear exactly all four items from `camouflageArmorItems` to get `fullArmorStealthBonus`.
+
+* **`fullArmorStealthBonus`** (double)
+
+  * Default: `0.85`
+  * If wearing the full set listed in `camouflageArmorItems` (and `requireFullSetForCamouflageBonus = true`), multiply detection range by this (15% stealth boost).
+
+#### 6.4.5 Full “Camouflage Sets” (Armor + Adjacent Blocks)
+
+> Use this for more advanced, multi-factor camouflage that combines armor color + adjacent block matching + distance scaling.
+
+* **`enableCamouflage`** (boolean)
+
+  * Default: `true`
+  * If `false`, all full-set camouflage logic is disabled (only “item camouflage” applies if configured).
+
+* **`camouflageSets`** (string list)
+
+  * Each entry:
+
+    ```
+    "<colorKey>;<helmetID>;<chestplateID>;<leggingsID>;<bootsID>;<block1ID>;<block2ID>;..."
+    ```
+  * Example:
+
+    ```toml
+    camouflageSets = [
+      "00FF00;minecraft:leather_helmet;minecraft:leather_chestplate;minecraft:leather_leggings;minecraft:leather_boots;minecraft:green_wool;minecraft:green_stained_glass"
+    ]
+    ```
+  * **How it works:**
+
+    1. The player wears all four matching armor pieces (hex color = first field).
+    2. If standing next to up to 6 matching blocks (IDs after the armor IDs), the camouflage “score” approaches the camouflage minimum detection range (per stance).
+    3. Partial matching (armor + blocks) if `allowPartialBonusIfFullSetRequired = true` (see below).
+
+* **`allowPartialBonusIfFullSetRequired`** (boolean)
+
+  * Default: `false`
+  * If `true`, the player can get partial camouflage even if some armor pieces or blocks are missing. If `false`, you need the full four armor pieces (and optionally at least one adjacent block) to get any benefit from this set.
+
+* **`helmetCamouflageEffectiveness`** (double)
+
+  * Default: `0.25`
+  * Fractional weight that each matching helmet contributes to the overall camouflage score.
+
+* **`chestplateCamouflageEffectiveness`** (double)
+
+  * Default: `0.25`
+
+* **`leggingsCamouflageEffectiveness`** (double)
+
+  * Default: `0.25`
+
+* **`bootsCamouflageEffectiveness`** (double)
+
+  * Default: `0.25`
+  * (The four armor pieces together sum to 1.0 if fully matching.)
+
+* **`maxCamouflageEffectivenessCap`** (double)
+
+  * Default: `1.0`
+  * The maximum fraction (0–1) that armor alone (no blocks) can contribute. Usually less than 1 so that blocks still matter.
+
+* **`camouflageArmorPieceWeight`** (double)
+
+  * Default: `0.5`
+  * If partial matching is allowed, each matching armor piece counts this much toward reducing detection range.
+
+* **`camouflageBlockMatchWeight`** (double)
+
+  * Default: `1.0`
+  * Each adjacent matching block counts this much. Typically higher than armor so blocks matter more.
+
+* **`camouflageColorSimilarityWeight`** (double)
+
+  * Default: `0.1`
+  * If > 0, allows dyed leather that is “close” in color space (rather than exactly matching `colorKey`). Weighted by how close.
+
+* **`camouflageColorSimilarityThreshold`** (double)
+
+  * Default: `0.2`
+  * Tolerance (0–1) for color closeness (e.g., 0.2 means up to 20% difference in color values is still considered a match).
+
+* **`camouflageDistanceScaling`** (boolean)
+
+  * Default: `true`
+  * If `true`, camouflage becomes less effective at longer ranges.
+
+* **`camouflageDistanceMax`** (double)
+
+  * Default: `32.0`
+  * Beyond this distance (in blocks), camouflage effectiveness is scaled down to `camouflageDistanceMinEffectiveness`.
+
+* **`camouflageDistanceMinEffectiveness`** (double)
+
+  * Default: `0.5`
+  * The minimal fraction (0–1) that camouflage can provide at `camouflageDistanceMax` and beyond.
+
+---
+
+## 7 Integrations
+
+> **Located under** `[COMMON.integrations]` in `soundattract-common.toml`.
+
+### 7.1 TacZ Gun Mod
+
+* **`enableTaczIntegration`** (boolean)
+
+  * Default: `false`
+  * If `true`, mobs will detect TacZ reload and shooting sounds.
+
+* **`taczReloadRange`** (double)
+
+  * Default: `30.0`
+  * Detection range (blocks) for TacZ reload events.
+
+* **`taczReloadWeight`** (double)
+
+  * Default: `10.0`
+  * Sound weight for TacZ reload.
+
+* **`taczShootRange`** (double)
+
+  * Default: `40.0`
+  * Detection range (blocks) for TacZ shoot events.
+
+* **`taczShootWeight`** (double)
+
+  * Default: `20.0`
+  * Sound weight for TacZ shoot.
+
+* **`taczGunShootDecibels`** (string list)
+
+  * Default: `[]`
+  * Example entry:
+
+    ```toml
+    taczGunShootDecibels = [
+      "scguns:item.rifle.fire:150.0;15.0",
+      "scguns:item.pistol.fire:120.0;12.0"
+    ]
+    ```
+  * Each is `"soundId;decibelValue"`. Used to map TacZ gun registry sounds to decibel levels.
+
+* **`taczAttachmentReductions`** (string list)
+
+  * Default: `[]`
+  * Example:
+
+    ```toml
+    taczAttachmentReductions = [
+      "scguns:attachment.suppressor:70.0",
+      "scguns:attachment.flash_hider:20.0"
+    ]
+    ```
+  * Each is `"attachmentId;reductionValue"`. Lower decibel => less audible.
+
+* **`taczAttachmentReductionDefault`** (double)
+
+  * Default: `10.0`
+  * Default reduction to apply if a TacZ gun’s attachment is not explicitly listed above.
+
+### 7.2 Simple Voice Chat Mod
+
+* **`enableVoiceChatIntegration`** (boolean)
+
+  * Default: `false`
+  * If `true`, mobs will detect player voice chat audio (“speaking” in Simple Voice Chat).
+
+* **`voiceChatWhisperRange`** (int)
+
+  * Default: `20`
+  * Range (blocks) for detecting “whisper” voice chat.
+
+* **`voiceChatNormalRange`** (int)
+
+  * Default: `40`
+  * Range (blocks) for normal (unamplified) voice chat.
+
+* **`voiceChatWeight`** (double)
+
+  * Default: `10.0`
+  * Sound weight for voice chat events.
+
+---
+
+## 8 🛠️ Advanced Customization & Quick Reference
+
+Use this as a **cheat-sheet** for quickly tuning the most common parameters. All names and descriptions correspond exactly to fields in `soundattract-common.toml`.
+
+### 8.1 AI & Sound
+
+* `debugLogging`
+* `enableRaycastCache`
+* `soundLifetimeTicks`
+* `scanCooldownTicks`
+* `minTpsForScanCooldown` / `maxTpsForScanCooldown`
+* `arrivalDistance`
+* `mobMoveSpeed`
+* `maxSoundsTracked`
+
+### 8.2 Mob & Group AI
+
+* **Mob Interaction:**
+
+  * `attractedEntities`
+  * `specialMobProfilesRaw`
+
+* **Group AI:**
+
+  * `maxGroupSize`
+  * `leaderGroupRadius`
+  * `groupDistance`
+  * `leaderSpacingMultiplier`
+  * `numEdgeSectors`
+  * `groupAssignInterval`
+  * `maxLeaders`
+  * `edgeMobSmartBehavior`
+
+### 8.3 Sound Properties
+
+* `soundIdWhitelist`
+* `rawSoundDefaults`
+* `minSoundLevelForPlayer`
+* `minSoundLevelForMob`
+
+### 8.4 Muffling & Block Effects
+
+* `enableBlockMuffling`
+* `maxMufflingBlocksToCheck`
+* `mufflingFactorWool` / `mufflingFactorSolid` / `mufflingFactorNonSolid` / `mufflingFactorThin` / `mufflingFactorLiquid` / `mufflingFactorAir`
+* `customWoolBlocks` / `customSolidBlocks` / `customNonSolidBlocks` / `customThinBlocks` / `customLiquidBlocks` / `customAirBlocks`
+
+### 8.5 Stealth & Detection
+
+* **General Stealth:**
+
+  * `enableStealthMechanics`
+  * `stealthCheckInterval`
+  * `stealthGracePeriodTicks`
+  * `minStealthDetectionRange`
+  * `maxStealthDetectionRange`
+
+* **Stance Ranges:**
+
+  * `standingDetectionRangePlayer`
+  * `sneakingDetectionRangePlayer`
+  * `crawlingDetectionRangePlayer`
+
+* **Light & Weather:**
+
+  * `neutralLightLevel`
+  * `lightLevelSensitivity`
+  * `minLightFactor` / `maxLightFactor`
+  * `rainStealthFactor` / `thunderStealthFactor`
+
+* **Environmental Camouflage:**
+
+  * `enableEnvironmentalCamouflage`
+  * `environmentalCamouflageMaxEffectiveness`
+  * `environmentalCamouflageColorMatchThreshold`
+  * `environmentalCamouflageOnlyDyedLeather`
+  * `customArmorColors`
+  * `envColorSampleRadius` / `envColorSampleYOffsetStart` / `envColorSampleYOffsetEnd`
+  * `enableEnvironmentalMismatchPenalty` / `environmentalMismatchPenaltyFactor` / `environmentalMismatchThreshold`
+
+* **Movement & Invisibility:**
+
+  * `movementStealthPenalty`
+  * `stationaryStealthBonusFactor`
+  * `movementThreshold`
+  * `invisibilityStealthFactor`
+
+* **Held-Item & Enchantment:**
+
+  * `enableHeldItemPenalty` / `heldItemPenaltyFactor`
+  * `enableEnchantmentPenalty` / `armorEnchantmentPenaltyFactor` / `heldItemEnchantmentPenaltyFactor`
+
+* **Armor-Only Camouflage:**
+
+  * `camouflageArmorItems`
+  * `requireFullSetForCamouflageBonus`
+  * `fullArmorStealthBonus`
+
+* **Full Camouflage Sets (Armor + Blocks):**
+
+  * `enableCamouflage`
+  * `camouflageSets`
+  * `allowPartialBonusIfFullSetRequired`
+  * `helmetCamouflageEffectiveness` / `chestplateCamouflageEffectiveness` / `leggingsCamouflageEffectiveness` / `bootsCamouflageEffectiveness`
+  * `maxCamouflageEffectivenessCap`
+  * `camouflageArmorPieceWeight` / `camouflageBlockMatchWeight`
+  * `camouflageColorSimilarityWeight` / `camouflageColorSimilarityThreshold`
+  * `camouflageDistanceScaling` / `camouflageDistanceMax` / `camouflageDistanceMinEffectiveness`
+
+### 8.6 Integrations
+
+* **TacZ:**
+
+  * `enableTaczIntegration`
+  * `taczReloadRange` / `taczReloadWeight`
+  * `taczShootRange` / `taczShootWeight`
+  * `taczGunShootDecibels`
+  * `taczAttachmentReductions`
+  * `taczAttachmentReductionDefault`
+
+* **Simple VC:**
+
+  * `enableVoiceChatIntegration`
+  * `voiceChatWhisperRange` / `voiceChatNormalRange`
+  * `voiceChatWeight`
+
+---
+
+## 9 📝 Example Config Snippets
+
+Below are **copy-and-paste** examples for common tasks. Insert these into the corresponding section of `soundattract-common.toml`.
+
+### 9.1 Add Modded Mobs to Be Attracted
+
+```toml
+# ───────── Mob Interaction ─────────
 attractedEntities = [
   "minecraft:zombie",
   "alexsmobs:grizzly_bear",
@@ -259,23 +911,120 @@ attractedEntities = [
 ]
 ```
 
-**Add Custom Blocks for Muffling:**
+### 9.2 Create Special Mob Profiles
+
 ```toml
-customWoolBlocks = ["minecraft:wool", "moddedwool:blue_wool"]
+# ───────── Mob Profiles ─────────
+specialMobProfilesRaw = [
+  # Alpha Zombie: hears player.hurt & player.death louder; has longer standing detection
+  "AlphaZombie;minecraft:zombie;{IsAlpha:1b};minecraft:entity.player.hurt:60.0:3.0,minecraft:entity.player.death:50.0:4.0;standing:80.0,sneaking:40.0,crawling:20.0",
+
+  # Any piglin hears barrel open at close range, no stance overrides
+  "StealthPiglin;minecraft:piglin;;minecraft:block.barrel.open:15.0:1.0;;"
+]
 ```
 
-**Add Custom Sounds:**
+### 9.3 Add Custom Blocks for Muffling
+
 ```toml
-nonPlayerSoundIdList = ["yourmod:alarm;40;10"]
+# ───────── Muffling ─────────
+customWoolBlocks = [
+  "minecraft:wool",
+  "moddedwool:blue_wool",
+  "yourmod:reinforced_wool"
+]
+customSolidBlocks = [
+  "minecraft:stone",
+  "yourmod:reinforced_concrete"
+]
+customNonSolidBlocks = [
+  "minecraft:fence",
+  "anothermod:transparent_panel"
+]
+customThinBlocks = [
+  "modid:thin_grate"
+]
+customLiquidBlocks = [
+  "anothermod:poison_water"
+]
+customAirBlocks = [
+  "invisiblebarriermod:invisible_barrier"
+]
+```
+
+### 9.4 Define Camouflage Sets
+
+```toml
+# ───────── Item-+-Block Camouflage Sets ─────────
+enableCamouflage = true
+
+camouflageSets = [
+  # Full leather set dyed green + adjacent green wool or grass grants stealth
+  "00FF00;minecraft:leather_helmet;minecraft:leather_chestplate;minecraft:leather_leggings;minecraft:leather_boots;minecraft:green_wool;minecraft:grass_block",
+  
+  # Desert Camo: dyed tan leather + adjacent sand or sandstone blocks
+  "C2B280;minecraft:leather_helmet;minecraft:leather_chestplate;minecraft:leather_leggings;minecraft:leather_boots;minecraft:sand;minecraft:sandstone"
+]
+```
+
+### 9.5 Enable Simple Voice Chat Integration
+
+```toml
+# ───────── Simple VC ─────────
+enableVoiceChatIntegration = true
+voiceChatWhisperRange = 20
+voiceChatNormalRange = 40
+voiceChatWeight = 10.0
+```
+
+### 9.6 Fine-Tune Edge Mob Scout Timing
+
+```toml
+# ───────── Group AI ─────────
+edgeMobSmartBehavior = true
+numEdgeSectors = 12
+groupAssignInterval = 100   # runs group-assignment every 100 ticks instead of 200
 ```
 
 ---
 
-## 🆘 Troubleshooting
-- If changes don't take effect, make sure Minecraft is closed before editing the config.
-- Check for typos or formatting errors—refer to the comments in the config file for guidance.
-- For advanced help, visit the [FAQ](./FAQ) or project issue tracker.
+## 10 🆘 Troubleshooting
+
+* **Config Changes Not Applying?**
+
+  1. Ensure Minecraft is completely closed before editing.
+  2. Check `latest.log` (in `logs/`) for parsing errors (e.g., missing commas, invalid types).
+  3. Verify all resource locations (`modid:entity_or_block_or_sound`) are spelled exactly (including case).
+
+* **Server TPS Drops with Many Mobs?**
+
+  * Increase `scanCooldownTicks` (e.g., to `50` or `100`).
+  * Reduce `maxGroupSize` (e.g., from `64` down to `32`).
+  * Disable `edgeMobSmartBehavior` or lower `numEdgeSectors`.
+  * Lower `mufflingFactor*` values or reduce `maxMufflingBlocksToCheck`.
+
+* **Camouflage Isn’t Working?**
+
+  * Confirm `enableCamouflage = true`.
+  * Check that armor IDs/hex colors match exactly.
+  * If using “item-only” mode, ensure `camouflageArmorItems` is filled and `requireFullSetForCamouflageBonus = true`.
+  * If environment-camouflage is on, ensure `enableEnvironmentalCamouflage = true` and that `customArmorColors` covers your dyed colors.
+
+* **Mobs Ignore TacZ or Voice Chat Sounds?**
+
+  * Verify the integration is enabled (`enableTaczIntegration = true` or `enableVoiceChatIntegration = true`).
+  * Confirm you have the TacZ mod or Simple Voice Chat mod installed on both client and server.
+  * Ensure ranges/weights are high enough to be heard (larger ranges for distant triggers).
+
+* **Line-of-Sight Issues (Mob Doesn’t See Player Even in Plain Sight)?**
+
+  * Double-check `stealthCheckInterval` is reasonable (e.g., `20`).
+  * Confirm `stealthGracePeriodTicks` isn’t too large (players might remain “invisible” briefly).
+  * Examine `neutralLightLevel`, `lightLevelSensitivity`, and `minLightFactor` / `maxLightFactor`—bright lights can make players more visible.
 
 ---
 
-For the most up-to-date and detailed documentation, always refer to the comments in your generated `soundattract-common.toml` file.
+> **Reminder:**
+> For the most up-to-date and detailed commentary on each field (valid ranges, example values), always refer to the inline comments in the generated `soundattract-common.toml`. Each setting is annotated with guidance directly in the file.
+
+---
