@@ -161,9 +161,7 @@ The **Attract to Sound** mod is highly configurable. In this guide, you’ll fin
 
 > **Located under** `[COMMON.mobAI]` → `specialMobProfilesRaw` in `soundattract-common.toml`.
 
-Use **Mob Profiles** to override default sound/detection settings for specific subtypes of mobs (e.g., “Alpha” variants or any entity with custom NBT tags).
-
-Each entry in `specialMobProfilesRaw` must be a string with **five semicolon-separated parts**:
+Use **Mob Profiles** to override default sound/detection settings for specific subtypes of mobs (e.g., “Alpha” variants or any entity with custom NBT tags). Each entry in `specialMobProfilesRaw` must be a single string with **five semicolon-separated parts**:
 
 ```
 "profileName;mobId;nbtMatcher;soundOverrides;detectionOverrides"
@@ -171,58 +169,111 @@ Each entry in `specialMobProfilesRaw` must be a string with **five semicolon-sep
 
 1. **`profileName`**
 
-   * A unique name for this profile (e.g., `AlphaZombie`, `FastPiglin`).
-   * This is only for your own reference—they do not appear in-game.
+   * A unique identifier for this profile (e.g., `AlphaZombie`, `FastPiglin`).
+   * Just for reference—it does not appear anywhere in-game.
 
 2. **`mobId`**
 
    * The mob’s registry name (e.g., `minecraft:zombie`, `alexsmobs:grizzly_bear`).
-   * Use `"*"` or leave blank to match any mob if you include a specific NBT matcher.
+   * Use `"*"` or leave blank to match any mob if you only filter by NBT.
 
 3. **`nbtMatcher`**
 
-   * An optional NBT filter in JSON form (e.g., `"{IsAlpha:1b}"`).
-   * Leave empty if you do not need NBT-based filtering.
+   * (Optional) An NBT filter in JSON form. For vanilla name‐tags, CustomName is stored as a JSON text component:
+
+     ```
+     CustomName:"{\"text\":\"Alpha\"}"
+     ```
+
+     Therefore, if you want to match a zombie named “Alpha,” you must write:
+
+     ```
+     {CustomName:'{"text":"Alpha"}'}
+     ```
+
+     – note that the JSON is wrapped in single quotes so it parses correctly.
+   * Leave empty (`""`) if you do not need any NBT-based filtering.
 
 4. **`soundOverrides`** (comma-separated)
 
    * A list of custom sound entries to override the default sound detection for this mob profile.
-   * Format per-entry:
+   * Format per entry:
 
      ```
      soundId:range:weight
      ```
-   * `soundId` must be in your `soundIdWhitelist`.
-   * `range` = detection range (double), `weight` = sound intensity (double).
-   * Multiple overrides separated by commas (no spaces).
+   * `soundId` must appear in your `soundIdWhitelist`.
+   * `range` (double) = detection range in blocks.
+   * `weight` (double) = intensity multiplier for that sound event.
+   * Multiple overrides are separated by commas (no spaces).
+   * If you don’t need any custom sounds for this profile, leave this field empty (`""`).
 
 5. **`detectionOverrides`** (comma-separated)
 
-   * A list of per-stance detection ranges (overrides default base/camouflaged values).
-   * Format per-entry:
+   * A list of per‐stance detection ranges (overrides default base/camouflaged values).
+   * Format per entry:
 
      ```
      stanceName:rangeValue
      ```
-   * `stanceName` can be `standing`, `sneaking`, or `crawling`.
-   * Example: `standing:50.0,sneaking:25.0,crawling:10.0`.
+   * `stanceName` must be one of `standing`, `sneaking`, or `crawling` (case‐insensitive).
+   * Example:
+
+     ```
+     standing:50.0,sneaking:25.0,crawling:10.0
+     ```
+   * If you don’t need to override detection for this profile, leave this field empty (`""`).
+
+> **Important:**
+>
+> * Always include exactly **five** fields (even if one or more are empty). If you need to leave `soundOverrides` or `nbtMatcher` blank, you must still include the semicolons in the correct positions. For example, to skip `soundOverrides` but provide `detectionOverrides`, you’d write `…;;standing:50.0,…`.
+> * If you omit the empty‐field placeholder (e.g., write only four semicolons), the parser will skip your profile entirely.
 
 ### 3.1 Example Mob Profiles
 
 ```toml
 specialMobProfilesRaw = [
-  # A stronger “Alpha Zombie” that hears player.hurt at 2× distance, but only applies to zombies with NBT {IsAlpha:1b}
-  "AlphaZombie;minecraft:zombie;{IsAlpha:1b};minecraft:entity.player.hurt:60.0:3.0;minecraft:entity.player.death:50.0:4.0;standing:80.0,sneaking:40.0,crawling:20.0",
-  
-  # A generic “StealthPiglin” (all piglins) that ignores most sounds, but hears barrel open at very close range
-  "StealthPiglin;minecraft:piglin;;minecraft:block.barrel.open:15.0:1.0;;"
+
+  # 1. A stronger “Alpha Zombie” that hears player.hurt at 2× distance,
+  #    but only applies to zombies named “Alpha” via a vanilla name‐tag.
+  #    Notice how we match CustomName as a JSON text component:
+  #      {CustomName:'{"text":"Alpha"}'}
+  "AlphaZombie;                              # profileName
+   minecraft:zombie;                         # mobId
+   {CustomName:'{\"text\":\"Alpha\"}'};      # nbtMatcher
+   minecraft:entity.player.hurt:60.0:3.0;     # soundOverrides
+   standing:80.0,sneaking:40.0,crawling:20.0" # detectionOverrides
+
+  # 2. An “Alpha Zombie (IsAlpha tag)” that inherits an NBT flag IsAlpha:1b
+  #    (e.g. from another datapack or mod). It hears player.hurt at 60 blocks:
+  "AlphaZombieNBT;
+   minecraft:zombie;
+   {IsAlpha:1b};
+   minecraft:entity.player.hurt:60.0:3.0;
+   standing:80.0,sneaking:40.0,crawling:20.0"
+
+  # 3. A generic “Stealth Piglin” (all piglins) that ignores most sounds,
+  #    but hears barrel-open very close. DetectionOverrides left blank.
+  "StealthPiglin;
+   minecraft:piglin;
+   ;
+   minecraft:block.barrel.open:15.0:1.0;
+   "
 ]
 ```
 
-> **Note:**
+> **Notes:**
 >
-> * If you leave `soundOverrides` or `detectionOverrides` empty, just put two semicolons in a row (`;;`).
-> * You can define as many profiles as you want—each one must be a distinct string entry in the list.
+> * If you do not need any `soundOverrides` but still want `detectionOverrides`, include two semicolons back‐to‐back (`;;`).
+> * If you do not need either `soundOverrides` or `detectionOverrides`, write three semicolons at the end, e.g.:
+>
+>   ```
+>   "SomeProfile;minecraft:skeleton;;;"
+>   ```
+>
+>   (This sets `nbtMatcher` to empty, `soundOverrides` to empty, and `detectionOverrides` to empty.)
+> * You can define as many profiles as you want—each profile must be its own string in the list.
+
 
 ---
 
