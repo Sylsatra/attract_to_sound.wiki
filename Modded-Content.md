@@ -11,14 +11,14 @@ To make mobs from other mods react to sound:
 1. **Find the entity ID** of the mob you want to add (e.g., `alexsmobs:grizzly_bear` or `yourmod:custom_mob`).
 2. **Add it to** the `attractedEntities` list in `soundattract-common.toml`:
 
-   ```toml
+```toml
    # ── Attracted Mob List ──
    attractedEntities = [
      "minecraft:zombie",
      "alexsmobs:grizzly_bear",
      "yourmod:custom_mob"
    ]
-````
+```
 
 * Any mob in this list will now respond to configured sound events just like vanilla mobs.
 * Make sure the mod is loaded, and the entity ID is spelled exactly as registered (case-sensitive).
@@ -255,4 +255,3 @@ If you use any gun mod other than TacZ (e.g., Scorched Guns, Musket Mod, MrCrayf
 
 *For more advanced integration (e.g., tying into other mods’ AI hooks), see [[Integrations](https://github.com/Sylsatra/attract_to_sound/wiki/Integrations)]. For detailed configuration options, refer to the [[Configuration Guide](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration)]*
 
-```
