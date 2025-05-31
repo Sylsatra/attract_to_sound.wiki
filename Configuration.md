@@ -1,7 +1,3 @@
-Below is a **revised, fully consolidated** configuration guide. It removes duplicated sections, groups related settings together, and adds the “Mob Profiles” section that was previously missing. You can copy-paste this straight into your GitHub Wiki or markdown file.
-
----
-
 # ⚙️ Configuration Guide
 
 The **Attract to Sound** mod is highly configurable. In this guide, you’ll find every configuration section—cleanly organized—so that you can tailor mob AI, sound detection, muffling, camouflage/stealth, integrations, and special mob profiles to your liking.
@@ -27,16 +23,16 @@ The **Attract to Sound** mod is highly configurable. In this guide, you’ll fin
 
 ## 🗂️ Configuration Overview
 
-1. [[General AI & Sound Settings](https://chatgpt.com/g/g-p-683a6784c77481919bfc82992337340c-wiki2-0/c/683a686e-adcc-8012-986c-d12a472e2016#1-general-ai--sound-settings)](#1-general-ai--sound-settings)
-2. [[Mob & Group AI Settings](https://chatgpt.com/g/g-p-683a6784c77481919bfc82992337340c-wiki2-0/c/683a686e-adcc-8012-986c-d12a472e2016#2-mob--group-ai-settings)](#2-mob--group-ai-settings)
-3. [[Mob Profiles](https://chatgpt.com/g/g-p-683a6784c77481919bfc82992337340c-wiki2-0/c/683a686e-adcc-8012-986c-d12a472e2016#3-mob-profiles)](#3-mob-profiles)
-4. [[Sound Properties](https://chatgpt.com/g/g-p-683a6784c77481919bfc82992337340c-wiki2-0/c/683a686e-adcc-8012-986c-d12a472e2016#4-sound-properties)](#4-sound-properties)
-5. [[Muffling & Block Settings](https://chatgpt.com/g/g-p-683a6784c77481919bfc82992337340c-wiki2-0/c/683a686e-adcc-8012-986c-d12a472e2016#5-muffling--block-settings)](#5-muffling--block-settings)
-6. [[Stealth & Detection Settings](https://chatgpt.com/g/g-p-683a6784c77481919bfc82992337340c-wiki2-0/c/683a686e-adcc-8012-986c-d12a472e2016#6-stealth--detection-settings)](#6-stealth--detection-settings)
-7. [[Integrations](https://chatgpt.com/g/g-p-683a6784c77481919bfc82992337340c-wiki2-0/c/683a686e-adcc-8012-986c-d12a472e2016#7-integrations)](#7-integrations)
-8. [[🛠️ Advanced Customization & Quick Reference](https://chatgpt.com/g/g-p-683a6784c77481919bfc82992337340c-wiki2-0/c/683a686e-adcc-8012-986c-d12a472e2016#8-%F0%9F%9B%A0%EF%B8%8F-advanced-customization--quick-reference)](#8-🛠️-advanced-customization--quick-reference)
-9. [[📝 Example Config Snippets](https://chatgpt.com/g/g-p-683a6784c77481919bfc82992337340c-wiki2-0/c/683a686e-adcc-8012-986c-d12a472e2016#9-%F0%9F%93%9D-example-config-snippets)](#9-📝-example-config-snippets)
-10. [[🆘 Troubleshooting](https://chatgpt.com/g/g-p-683a6784c77481919bfc82992337340c-wiki2-0/c/683a686e-adcc-8012-986c-d12a472e2016#10-%F0%9F%86%98-troubleshooting)](#10-🆘-troubleshooting)
+1. [[General AI & Sound Settings](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#1-general-ai--sound-settings)](#1-general-ai--sound-settings)
+2. [[Mob & Group AI Settings](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#2-mob--group-ai-settings)](#2-mob--group-ai-settings)
+3. [[Mob Profiles](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#3-mob-profiles)](#3-mob-profiles)
+4. [[Sound Properties](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#4-sound-properties)](#4-sound-properties)
+5. [[Muffling & Block Settings](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#5-muffling--block-settings)](#5-muffling--block-settings)
+6. [[Stealth & Detection Settings](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#6-stealth--detection-settings)](#6-stealth--detection-settings)
+7. [[Integrations](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#7-integrations)](#7-integrations)
+8. [[🛠️ Advanced Customization & Quick Reference](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#8-%F0%9F%9B%A0%EF%B8%8F-advanced-customization--quick-reference)](#8-🛠️-advanced-customization--quick-reference)
+9. [[📝 Example Config Snippets](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#9-%F0%9F%93%9D-example-config-snippets)](#9-📝-example-config-snippets)
+10. [[🆘 Troubleshooting](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#10-%F0%9F%86%98-troubleshooting)](#10-🆘-troubleshooting)
 
 ---
 
