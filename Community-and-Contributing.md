@@ -26,7 +26,7 @@ Join the **Attract to Sound** community! Whether you want to report bugs, sugges
 
 ## 🧑‍💻 Contributing Code
 
-- Pull requests on [GitHub](<Your GitHub Repo Link>) are welcome! *(add your repo link if applicable)*
+- Pull requests on GitHub are welcome!
 - For significant changes, open an issue first to discuss your ideas.
 - Please follow the coding style and guidelines used in the project.
 - Test your changes thoroughly before submitting.
