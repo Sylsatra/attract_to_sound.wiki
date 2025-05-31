@@ -17,34 +17,34 @@ Welcome to the official wiki for the **Attract to Sound** mod. This mod transfor
 ## 📚 Wiki Navigation
 
 ### 1. Introduction & Overview
-- [Features](./Features)  
+- [Features](https://github.com/Sylsatra/attract_to_sound/wiki/Features)  
   A high-level summary of everything Attract to Sound brings to the table—sound-based AI, camouflage mechanics, integrations, and more.
-- [Installation](./Installation)  
+- [Installation](https://github.com/Sylsatra/attract_to_sound/wiki/Installation)  
   Step-by-step instructions for installing the mod on Forge or Fabric, plus troubleshooting tips.
 
 ### 2. Gameplay Guides
-- [Gameplay Mechanics](./Gameplay-Mechanics)  
+- [Gameplay Mechanics](https://github.com/Sylsatra/attract_to_sound/wiki/Gameplay-Mechanics)  
   Deep dive into how blocks muffle sound, how armor/stances/light/weather/potions affect detection, and tactical tips.
-- [Adding Modded Content](./Modded-Content)  
+- [Adding Modded Content](https://github.com/Sylsatra/attract_to_sound/wiki/Modded-Content)  
   Learn how to make mobs from other mods respond, how to add custom muffling blocks, and more.
 
 ### 3. Configuration & Customization
-- [Configuration Guide](./Configuration)  
+- [Configuration Guide](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration)  
   The complete breakdown of `soundattract-common.toml`: general options, AI tuning, muffling, camouflage, integrations, and advanced settings.
-- [Integrations](./Integrations)  
+- [Integrations](https://github.com/Sylsatra/attract_to_sound/wiki/Integrations)  
   Detailed instructions for hooking into popular mods (TacZ Guns, Scorched Guns, Musket Mod, MrCrayfish’s Gun Mod, Simple Voice Chat, Parcool, etc.) and required datapacks.
 
 ### 4. Reference & Support
-- [Media & Links](./Media-and-Links)  
+- [Media & Links](https://github.com/Sylsatra/attract_to_sound/wiki/Media-and-Links)  
   Screenshots, demo videos, and external resources to showcase Attract to Sound in action.
-- [FAQ](./FAQ)  
+- [FAQ](https://github.com/Sylsatra/attract_to_sound/wiki/FAQ)  
   Answers to common questions—mod compatibility, performance tuning, troubleshooting, and more.
-- [Community & Contributing](./Community-and-Contributing)  
+- [Community & Contributing](https://github.com/Sylsatra/attract_to_sound/wiki/Community-and-Contributing)  
   How to join our Discord or forum, report bugs, suggest features, and contribute code/documentation.
-- [Changelog](./Changelog)  
+- [Changelog](https://github.com/Sylsatra/attract_to_sound/wiki/Changelog)  
   A chronological history of releases, new features, and bug fixes.
-- [License](./License)  
-  Details on the mod’s MIT license and usage/distribution terms.
+- [License](https://github.com/Sylsatra/attract_to_sound/wiki/License)  
+  Details on the mod’s license and usage/distribution terms.
 
 ---
 
