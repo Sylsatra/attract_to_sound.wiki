@@ -1,56 +1,62 @@
+```markdown
 # 🔊 Attract to Sound
 
 > **Bring Realistic Sound Detection and Enhanced Mob AI to Minecraft!**
 
-Welcome to the official wiki for the **Attract to Sound** mod. This mod introduces a sophisticated sound detection system for Minecraft Forge & Fabric, making hostile mobs react realistically to the noises you create—walking, breaking blocks, talking in voice chat, firing guns, and much more. Perfect for players seeking a more immersive, challenging, or stealth-focused experience.
-
----
-
-## ✨ Main Features
-
-- **Realistic Sound-Based Mob AI:** Hostile mobs hunt sources of noise, including player actions, block interactions, and more.
-- **Configurable Sound Detection:** Fine-tune how far and how strongly mobs are attracted to different sounds.
-- **Voice Chat Integration:** With [Simple Voice Chat](https://modrinth.com/mod/simple-voice-chat), mobs can detect your real voice.
-- **TacZ Gun Integration:** Gunshots and reloads (with [TacZ Guns](https://www.curseforge.com/minecraft/mc-mods/timeless-and-classics-zero)) create powerful sound events.
-- **Sound Muffling Blocks:** Use wool, glass, and custom blocks to soundproof areas.
-- **Advanced Mob Grouping & Pathfinding:** Mobs investigate in groups, follow leaders, and use smart edge detection.
-- **Dynamic Camouflage System:** Blend in with your environment using dyed armor and matching blocks for stealth gameplay.
-- **Highly Customizable:** Nearly every aspect can be configured via a detailed config file.
-- **Multiplayer Compatible:** Works on both singleplayer and multiplayer servers.
+Welcome to the official wiki for the **Attract to Sound** mod. This mod transforms hostile mob behavior by making them react to realistic sound events—walking, breaking blocks, speaking in voice chat, firing weapons, and more. Whether you’re seeking a stealth-focused challenge or simply want a more immersive experience, Attract to Sound has you covered.
 
 ---
 
 ## 📥 Download
 
-- [CurseForge Project Page](https://www.curseforge.com/minecraft/mc-mods/attract-to-sound)
+- [CurseForge Project Page](https://www.curseforge.com/minecraft/mc-mods/attract-to-sound)  
 - [Modrinth Project Page](https://modrinth.com/mod/attract-to-sound)
 
 ---
 
 ## 📚 Wiki Navigation
 
-- [Features](./Features)
-- [Installation](./Installation)
-- [Gameplay Mechanics](./Gameplay-Mechanics)
-- [Configuration Guide](./Configuration)
-- [Adding Modded Content](./Modded-Content)
-- [Integrations](./Integrations)
-- [Media & Links](./Media-and-Links)
-- [FAQ](./FAQ)
-- [Community & Contributing](./Community-and-Contributing)
-- [Changelog](./Changelog)
-- [License](./License)
+### 1. Introduction & Overview
+- [Features](./Features)  
+  A high-level summary of everything Attract to Sound brings to the table—sound-based AI, camouflage mechanics, integrations, and more.
+- [Installation](./Installation)  
+  Step-by-step instructions for installing the mod on Forge or Fabric, plus troubleshooting tips.
+
+### 2. Gameplay Guides
+- [Gameplay Mechanics](./Gameplay-Mechanics)  
+  Deep dive into how blocks muffle sound, how armor/stances/light/weather/potions affect detection, and tactical tips.
+- [Adding Modded Content](./Modded-Content)  
+  Learn how to make mobs from other mods respond, how to add custom muffling blocks, and more.
+
+### 3. Configuration & Customization
+- [Configuration Guide](./Configuration)  
+  The complete breakdown of `soundattract-common.toml`: general options, AI tuning, muffling, camouflage, integrations, and advanced settings.
+- [Integrations](./Integrations)  
+  Detailed instructions for hooking into popular mods (TacZ Guns, Scorched Guns, Musket Mod, MrCrayfish’s Gun Mod, Simple Voice Chat, Parcool, etc.) and required datapacks.
+
+### 4. Reference & Support
+- [Media & Links](./Media-and-Links)  
+  Screenshots, demo videos, and external resources to showcase Attract to Sound in action.
+- [FAQ](./FAQ)  
+  Answers to common questions—mod compatibility, performance tuning, troubleshooting, and more.
+- [Community & Contributing](./Community-and-Contributing)  
+  How to join our Discord or forum, report bugs, suggest features, and contribute code/documentation.
+- [Changelog](./Changelog)  
+  A chronological history of releases, new features, and bug fixes.
+- [License](./License)  
+  Details on the mod’s MIT license and usage/distribution terms.
 
 ---
 
 ## 🆘 Need Help?
 
-- Check the [FAQ](./FAQ) for common questions.
-- For bug reports or feature requests, visit the issue tracker on [Github](https://github.com/Sylsatra/attract_to_sound/issues).
-- Join the community (I'm still working on creating a server) for discussion and support.
+- **Check the [FAQ](./FAQ)** for quick answers on configuration, performance, and integration issues.  
+- **Report Bugs / Request Features:**  
+  Open an issue on GitHub: https://github.com/Sylsatra/attract_to_sound/issues  
+- **Join the Community:**  
+  Stay tuned for our Discord link (coming soon), or ask questions on the CurseForge/Modrinth discussion boards.
 
 ---
 
-_Experience Minecraft mobs like never before. Make some noise… and see who comes running!_ 🎶🧟‍♂️
-
----
+_Experience Minecraft mobs like never before—make some noise… and see who comes running!_ 🎶🧟‍♂️
+```
