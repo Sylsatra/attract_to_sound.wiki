@@ -6,6 +6,13 @@ Stay up to date with the latest changes, improvements, and fixes in **Attract to
 
 ## Recent Releases
 
+## v3.0.2 for 1.20.1 Forge (2025-06-16)
+- Improve Performance.
+
+## v3.0.1 for 1.20.1 Forge (2025-06-06)
+- AI bug fix.
+- Added support for Fungal Infection:Spore.
+
 ## v3.0.0 for 1.20.1 Fabric (2025-06-03)
 - Ported Version 3.0.0 to Fabric.
 
