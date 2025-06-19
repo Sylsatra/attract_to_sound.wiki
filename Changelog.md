@@ -6,6 +6,9 @@ Stay up to date with the latest changes, improvements, and fixes in **Attract to
 
 ## Recent Releases
 
+## v3.0.3 for 1.20.1 Forge (2025-06-18)
+- Fix bug related to HT tree chop mod.
+
 ## v3.0.2 for 1.20.1 Forge (2025-06-16)
 - Improve Performance.
 
