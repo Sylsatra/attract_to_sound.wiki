@@ -144,6 +144,9 @@ The **Attract to Sound** mod transforms how mobs interact with players and the e
 
   * To infiltrate a jungle temple, dye leather armor moss-green and stand atop jungle leaves, vines, or grass. Guard patrols will often pass you by without noticing.
 
+### 2.6 Mob Field of View
+* **Utilize the mob's FOV to move around with ease.**
+* **Hit the mob from outside its FOV to deal 20% increased damage.**
 ---
 
 ## 💡 3. Light, Weather & Environmental Visibility
@@ -197,7 +200,7 @@ The **Attract to Sound** mod transforms how mobs interact with players and the e
 
 * **Practical Tip:**
 
-  * Dye your armor to match biome-specific colors (e.g., tan in deserts, white in snowy taigas, orange in mesas). Stand near sand, terracotta to blend into the deserts.
+  * Dye your armor to match biome-specific colors (e.g., tan in deserts, white in snowy taigas, orange in mesas). Stand near sand, terracotta to blend into the desert.
 
 ---
 
@@ -221,7 +224,7 @@ The **Attract to Sound** mod transforms how mobs interact with players and the e
 
 * **Enable Enchantment Penalty (`enableEnchantmentPenalty = true`):**
 
-  * If any piece of your equipped armor or your held item has a visible enchantment glint (and does **not** have a “enchantment concealment” enchant), mobs multiply detection range by:
+  * If any piece of your equipped armor or your held item has a visible enchantment glint (and does **not** haveana “enchantment concealment” enchant), mobs multiply detection range by:
 
     * `armorEnchantmentPenaltyFactor` (default: 1.15) **per enchanted armor piece**.
     * `heldItemEnchantmentPenaltyFactor` (default: 1.15) **if your held item is enchanted**.
