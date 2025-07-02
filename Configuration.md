@@ -727,6 +727,15 @@ These base values apply **before** any camouflage/movement/weather modifiers:
   * Default: `0.5`
   * The minimal fraction (0–1) that camouflage can provide at `camouflageDistanceMax` and beyond.
 
+## 6.5 Mob Field of View.
+* **`fovOverrides`** (list)
+  * A list of mobs with an overridden FOV (default 200 horizontal, 135 vertical).
+  * Follow this format: "modid:mobid, horizontal fov, vertical fov", ....
+
+* **`fovExclusionList`** (list)
+  * A list of mobs that should not use FOV.
+  * By default, the Warden, the Ender Dragon, and the Wither do not use FOV.
+
 ---
 
 ## 7 Integrations
