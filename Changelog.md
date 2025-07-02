@@ -6,6 +6,11 @@ Stay up to date with the latest changes, improvements, and fixes in **Attract to
 
 ## Recent Releases
 
+## v4.0.0 for 1.20.1 Forge (2025-07-02)
++ Added Field of View (FOV) check. Now, mobs will target the player way more realistically than ever before! (
++ Added a new "Backstab" mechanic. When hitting a mob out of their FOV, you will deal 20% increased damage. (Thank Hirican23 for the suggestion)
++ Improve performance.
+
 ## v3.0.3 for 1.20.1 Forge (2025-06-18)
 - Fix bug related to HT tree chop mod.
 
