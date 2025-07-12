@@ -5,9 +5,14 @@ Stay up to date with the latest changes, improvements, and fixes in **Attract to
 ---
 
 ## Recent Releases
+## v4.0.1 for 1.21.1 Neoforge (2025-07-12)
+- Ported Version 4.0.1 to 1.21.1 for Neoforge.
+- By default, it supports simple voice chat and the unofficial 1.21.1 Tacz neoforge port.
+- The enchantment can be found rarely in many structures.
 
 ## v4.0.0 for 1.20.1 Fabric (2025-07-04)
 - Ported Version 4.0.0 for Fabric
+
 ## v4.0.0 for 1.20.1 Forge (2025-07-02)
 + Added Field of View (FOV) check. Now, mobs will target the player way more realistically than ever before! 
 + Added a new "Backstab" mechanic. When hitting a mob out of their FOV, you will deal 20% increased damage. (Thank Hirican23 for the suggestion)
