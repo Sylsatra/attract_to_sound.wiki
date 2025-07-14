@@ -85,6 +85,16 @@ The **Attract to Sound** mod is highly configurable. In this guide, you’ll fin
   * Default: `10`
   * Maximum number of concurrent “active” sounds any single mob can track.
 
+* **`soundNoveltyBonusWeight`** (double)
+
+  * Default: `0.5`
+  * A small weight bonus given to very new sounds to make mobs more likely to switch to them. This helps break ties and makes mobs seem more 'alert' to new threats.
+
+* **`soundNoveltyTimeTicks`** (int)
+
+  * Default: `100`
+  * How long (in ticks) a sound is considered 'new' for the novelty bonus to apply.
+
 ---
 
 ## 2 Mob & Group AI Settings
@@ -799,6 +809,30 @@ These base values apply **before** any camouflage/movement/weather modifiers:
 
   * Default: `10.0`
   * Default reduction to apply if a TacZ gun’s attachment is not explicitly listed above.
+
+* **`gunshotBaseDetectionRange`** (double)
+
+  * Default: `128.0`
+  * The base visual detection range (in blocks) when a gunshot occurs, before muzzle attachments are factored in.
+
+* **`gunshotDetectionDurationTicks`** (int)
+
+  * Default: `60`
+  * How long (in ticks) the increased detection from a gunshot lasts. 20 ticks = 1 second.
+
+* **`taczMuzzleFlashReductions`** (string list)
+
+  * Default: `[]`
+  * Example:
+
+    ```toml
+    taczAttachmentReductions = [
+            "tacz:muzzle_silencer_mirage;100.0",
+            "tacz:muzzle_silencer_vulture;110.0",
+            "tacz:muzzle_silencer_knight_qd;105.0",
+    ]
+    ```
+  * Each is `"attachmentId;reductionValue"`. Tacz attachment VISUAL FLASH reduction. A positive value reduces flash range, a negative value INCREASES it (e.g., for muzzle brakes)., Format: 'modid:item;reduction_amount'
 
 ### 7.2 Simple Voice Chat Mod
 
