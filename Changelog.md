@@ -5,6 +5,13 @@ Stay up to date with the latest changes, improvements, and fixes in **Attract to
 ---
 
 ## Recent Releases
+## v4.0.2 for 1.20.1 Forge (2025-07-14)
+- Improve Performance by a lot!
+- The Conceal enchanted book now spawns naturally.
+- Better AI, smarter AI
+  + AI now switches the sound target more smoothly.
+  + Shooting with tacz gun will temporarily increase your detection range by a lot, please equip a muzzle to suppress the flash.
+
 ## v4.0.1 for 1.21.1 Neoforge (2025-07-12)
 - Ported Version 4.0.1 to 1.21.1 for Neoforge.
 - By default, it supports simple voice chat and the unofficial 1.21.1 Tacz neoforge port.
