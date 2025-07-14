@@ -328,9 +328,11 @@ The **Attract to Sound** mod brings a new dimension of realism and challenge to 
   * **Gunshot Sounds**: configurable range (default: 40 blocks) and weight (default: 20.0).
   * **Reload Sounds**: slightly quieter (default: 30‐block range, weight: 10.0).
   * **Per‐Gun & Per‐Attachment Decibel Mapping** (`taczGunShootDecibels` & `taczAttachmentReductions`):
+  * **Per‐Attachment Flash Mapping** (`taczAttachmentReductionDefault` & `taczMuzzleFlashReductions`):
 
-    * Example: `"scguns:item.rifle.fire;150.0;15.0"` means the rifle’s shooting sound has a “150 dB” baseline that translates to a sound weight of 15.0.
-    * Adding `scguns:attachment.suppressor;70.0` reduces decibels of any attached suppressor by 70 dB, making shots much quieter.
+    * Example: `"tacz:springfield1873:161.0"` means the rifle’s shooting sound has a “161 dB” baseline that translates to a sound weight of 16.1.
+    * Adding `tacz:muzzle_silencer_vulture;110.0` reduces decibels of any attached suppressor by 110 dB, making shots much quieter.
+    * Shooting a gun will create a flash, which will reveal your position. Please use a muzzle to hide the flash.
   * Mobs will focus on high‐decibel gunshots first, enabling tactical suppression and stealth‐takedowns.
 
 ---
