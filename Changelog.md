@@ -5,6 +5,9 @@ Stay up to date with the latest changes, improvements, and fixes in **Attract to
 ---
 
 ## Recent Releases
+## v4.0.2 for 1.21.1 Neoforge (2025-07-15)
+- Added features from the Forge 4.0.2 version.
+
 ## v4.0.2 for 1.20.1 Forge (2025-07-14)
 - Improve Performance by a lot!
 - The Conceal enchanted book now spawns naturally.
