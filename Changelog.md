@@ -5,6 +5,10 @@ Stay up to date with the latest changes, improvements, and fixes in **Attract to
 ---
 
 ## Recent Releases
+
+## v4.0.3 for Forge and Neoforge (2025-07-19)
+- Fixed an issue with SmartedgeMob
+.
 ## v4.0.2 for 1.21.1 Neoforge (2025-07-15)
 - Added features from the Forge 4.0.2 version.
 
