@@ -5,7 +5,11 @@ Stay up to date with the latest changes, improvements, and fixes in **Attract to
 ---
 
 ## Recent Releases
-## v4.0.3 for Fabric (2025-07-24)
+
+## v4.0.3 for Fabric 1.21.1 (2025-07-27)
+- Have all features from the Neoforge version, some are better, more optimized.
+
+## v4.0.3 for Fabric 1.20.1 (2025-07-24) [This version is missing some features compared to other v4.0.3]
 - Replaced Tacz with Vic's Point Blank.
 - Added many concealment enchantment.
 - Added many features from Forge such as flash detection range.
