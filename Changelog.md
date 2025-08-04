@@ -6,6 +6,27 @@ Stay up to date with the latest changes, improvements, and fixes in **Attract to
 
 ## Recent Releases
 
+## v4.0.5 for Forge 1.20.1 (2025-08-04)
+Mobs can now see through blocks like glass and fence gates.
+
+## v4.0.4 for Forge 1.20.1 (2025-07-28)
+Added support to:
+- [SBW] Superb Warfare.
+
+      + Just sounds.
+
+- Enhanced AI.
+
+       + Mobs will break blocks to go to the sound location. (off by default, does not need Enhanced AI)
+
+       + Could adjust the mining speed.
+
+       + Could require them to have a tool (or a matching tool)
+
+- Sculk Horde.
+
+      + Just mobs.
+
 ## v4.0.3b for Fabric 1.20.1 (2025-07-28)
 - Ported the missing features.
 
