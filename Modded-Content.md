@@ -4,6 +4,14 @@ The **Attract to Sound** mod is designed to be highly extensible and work seamle
 
 ---
 
+## 🔎 Quick Links
+
+- Configuration guide: https://github.com/Sylsatra/attract_to_sound/wiki/Configuration
+- Integrations overview: https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#7-integrations
+- TacZ (Forge/NeoForge): https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#71-tacz-gun-mod
+- Simple Voice Chat: https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#72-simple-voice-chat-mod
+- Point Blank (Fabric): https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#73-point-blank-fabric
+
 ## 🧟 Add Modded Mobs
 
 To make mobs from other mods react to sound:
@@ -22,6 +30,7 @@ To make mobs from other mods react to sound:
 
 * Any mob in this list will now respond to configured sound events just like vanilla mobs.
 * Make sure the mod is loaded, and the entity ID is spelled exactly as registered (case-sensitive).
+* Need per-variant behavior (e.g., only NBT-tagged elites)? Use Mob Profiles below → see [Mob Profile Syntax](#1-mob-profile-syntax).
 
 ---
 
@@ -201,11 +210,26 @@ If you use any gun mod other than TacZ (e.g., Scorched Guns, Musket Mod, MrCrayf
 
 3. **If the mod has attachments** (e.g., a suppressor), add them to the attachment list so Attract to Sound can apply a decibel reduction:
 
+   * Platform-specific note:
+     * **TacZ (Forge/NeoForge):** Uses TacZ-specific keys for decibel and muzzle-flash reductions. See Configuration → https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#71-tacz-gun-mod
+     * **Point Blank (Fabric):** Uses Fabric-specific keys for attachment sound and muzzle-flash reductions. See Configuration → https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#73-point-blank-fabric
+     * **Generic gun mods (e.g., Scorched Guns, Musket Mod, MrCrayfish):** They do not use TacZ/Point Blank attachment keys. Instead, simulate suppression by adding separate sound IDs (if the mod provides them) or by lowering weights/ranges in `rawSoundDefaults`.
+
+   Example (generic mod with a separate suppressed sound event):
+
    ```toml
-   taczAttachmentReductions = [
-     "scorchedguns:suppressor;30"
+   soundIdWhitelist = [
+     "scorchedguns:weapon.pistol.fire",
+     "scorchedguns:weapon.pistol.fire_suppressed"
+   ]
+
+   rawSoundDefaults = [
+     "scorchedguns:weapon.pistol.fire:40.0:10.0",
+     "scorchedguns:weapon.pistol.fire_suppressed:28.0:5.0"
    ]
    ```
+
+   If the mod does not expose a separate suppressed sound, choose conservative values for the main fire sound or use a per-mob profile to reduce sensitivity.
 
 * **For Musket Mod:**
 

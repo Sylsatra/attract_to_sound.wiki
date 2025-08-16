@@ -6,6 +6,30 @@ Stay up to date with the latest changes, improvements, and fixes in **Attract to
 
 ## Recent Releases
 
+## v4.0.6 for Forge 1.20.1 (2025-08-16)
+- Added support for Plasmo Voice.
+
+## v4.0.6 for NeoForge 1.21.1 (2025-08-16)
+- Mobs can break blocks to get to the player or sound source (disabled by default).
+- Added support for Plasmo Voice.
+
+ ![Zombies mining through blocks to reach the player](./img/zombie_mining.png)
+
+## v4.0.6 for Fabric 1.20.1 (2025-08-15)
+- Mobs can break blocks to get to the player/sound location (disabled by default).
+- Added support for Plasmo Voice.
+
+## v4.0.6 for Fabric 1.21.1 (2025-08-13)
+- Added the ability for mobs to see through blocks like glass (configurable).
+- Mobs can break blocks to get to the player/sound.
+- Added support for Plasmo Voice.
+
+## v4.0.3c for Fabric 1.20.1 (2025-08-10)
+- Fixed a crash with Phantoms.
+
+## v4.0.3b for NeoForge 1.21.1 (2025-07-31)
+- Removed leftover debug logging.
+
 ## v4.0.5 for Forge 1.20.1 (2025-08-04)
 Mobs can now see through blocks like glass and fence gates.
 

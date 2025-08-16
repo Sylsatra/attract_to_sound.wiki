@@ -62,22 +62,48 @@ The **Attract to Sound** mod transforms how mobs interact with players and the e
 
   * Embed your living quarters under thick walls of earth and stone. Even stray zombie groans or skeleton rattles from above will be significantly muffled.
 
+### 1.4 Voice Chat Mechanics (Simple Voice Chat)
+
+* Available on Forge/NeoForge and Fabric (defaults differ; configurable).
+* Forge/NeoForge defaults: Whisper 20 blocks, Normal 40 blocks, `voiceChatWeight` 10.0.
+* Fabric defaults: Whisper 8 blocks, Normal 32 blocks, `voiceChatWeight` 50.0.
+* Whispering is safer; normal speech carries farther and has higher weight on Fabric by default.
+* See Configuration → [Simple Voice Chat](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#72-simple-voice-chat-mod) for keys and defaults.
+
+### 1.5 Gun Integrations (Platform-specific)
+
+* Forge/NeoForge: TacZ Guns integration
+  * Gunshots and reloads emit configurable sounds.
+  * Muzzle flash visual detection uses a base range reduced by any matching `taczMuzzleFlashReductions` for the equipped muzzle (clamped to ≥ 0).
+  * See Configuration → [TacZ](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#71-tacz-gun-mod).
+* Fabric: Point Blank integration
+  * Similar gunshot/reload handling with Fabric-specific defaults.
+  * Supports attachment sound reductions and muzzle flash reductions.
+  * See Configuration → [Point Blank (Fabric)](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#73-point-blank-fabric).
+* See Configuration → [Integrations](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#7-integrations) for an overview.
+
 ---
 
-## 🥷 2. Camouflage & Stealth System
+## Camouflage & Stealth System
 
 ### 2.1 Player Stances
 
 * **Standing (Default) vs. Sneaking vs. Crawling:**
 
-  * **Standing Detection Range:** Typically up to \~32 blocks (configurable).
-  * **Sneaking (Crouched) Range:** Reduced (e.g., \~16 blocks).
-  * **Crawling (Sneak + Forward) Range:** Lowest possible (e.g., \~4 blocks).
+  * **Standing Detection Range:** Typically up to ~32 blocks (configurable).
+  * **Sneaking (Crouched) Range:** Reduced (e.g., ~16 blocks).
+  * **Crawling (Sneak + Forward) Range:** Lowest possible (e.g., ~8 blocks).
   * **Mechanic:** Each tick, mobs calculate if you’re within their current perception range based on your stance. Crawling directly on a matching block can drop this even further.
 
-* **Practical Tip:**
+  * **Practical Tip:**
 
   * Drop to a crawl (sneak + forward) whenever you need maximum stealth in enemy territory. Even a single matching block beneath you can make you nearly invisible to mobs.
+
+ ![Crawling reduces detection range](./img/crawling_undetected.png)
+
+ ![Outside detection range](./img/zombie_out_of_detection_range.png)
+
+ ![Mob has detected the player](./img/zombie_detected.png)
 
 ### 2.2 Armor-Based Camouflage
 
@@ -138,24 +164,26 @@ The **Attract to Sound** mod transforms how mobs interact with players and the e
 * **Distance Penalty:**
 
   * If `camouflageDistanceScaling = true`, your camouflage effect decays with distance.
-  * At `camouflageDistanceMax` (default: \~32 blocks), you might be only 50% as stealthy as you are up close.
+  * At `camouflageDistanceMax` (default: ~32 blocks), you might be only 50% as stealthy as you are up close.
 
 * **Practical Tip:**
 
   * To infiltrate a jungle temple, dye leather armor moss-green and stand atop jungle leaves, vines, or grass. Guard patrols will often pass you by without noticing.
 
 ### 2.6 Mob Field of View
+
 * **Utilize the mob's FOV to move around with ease.**
 * **Hit the mob from outside its FOV to deal 20% increased damage.**
+
 ---
 
-## 💡 3. Light, Weather & Environmental Visibility
+## Light, Weather & Environmental Visibility
 
 ### 3.1 Light Level Effects
 
-* **Neutral Light Level (Default: 7):**
+* **Neutral Light Level (Default: 8):**
 
-  * If ambient light (block light + sky light) equals 7, your light-based visibility is neutral—no bonus or penalty.
+  * If ambient light (block light + sky light) equals 8, your light-based visibility is neutral—no bonus or penalty.
   * **Above 7:** For each +1 light level, mobs multiply your detection range by `(1 + lightLevelSensitivity)` (default: 0.1).
 
     * Example: At light = 10 (sunlit area), detection range = base × (1 + 2 × 0.1) = base × 1.2.
@@ -204,7 +232,7 @@ The **Attract to Sound** mod transforms how mobs interact with players and the e
 
 ---
 
-## 🗡️ 4. Held Items & Enchantments
+## Held Items & Enchantments
 
 ### 4.1 Held Item Penalty
 
@@ -224,7 +252,7 @@ The **Attract to Sound** mod transforms how mobs interact with players and the e
 
 * **Enable Enchantment Penalty (`enableEnchantmentPenalty = true`):**
 
-  * If any piece of your equipped armor or your held item has a visible enchantment glint (and does **not** haveana “enchantment concealment” enchant), mobs multiply detection range by:
+  * If any piece of your equipped armor or your held item has a visible enchantment glint (and does **not** have a “enchantment concealment” enchant), mobs multiply detection range by:
 
     * `armorEnchantmentPenaltyFactor` (default: 1.15) **per enchanted armor piece**.
     * `heldItemEnchantmentPenaltyFactor` (default: 1.15) **if your held item is enchanted**.
@@ -240,7 +268,7 @@ The **Attract to Sound** mod transforms how mobs interact with players and the e
 
 ---
 
-## 🧪 5. Potion Effects & Status Modifiers
+## Potion Effects & Status Modifiers
 
 ### 5.1 Invisibility Potion
 
@@ -257,7 +285,7 @@ The **Attract to Sound** mod transforms how mobs interact with players and the e
 
 ---
 
-## 🐾 6. Mob Grouping & Investigation (Recap)
+## Mob Grouping & Investigation (Recap)
 
 * **Group Formation:**
 
@@ -275,7 +303,7 @@ The **Attract to Sound** mod transforms how mobs interact with players and the e
 
 ---
 
-## ⚔️ 7. Example Tactics & Scenarios
+## Example Tactics & Scenarios
 
 1. **Silent Infiltration:**
 
@@ -304,7 +332,7 @@ The **Attract to Sound** mod transforms how mobs interact with players and the e
 
 ---
 
-## 📝 Tips for Mastery
+## Tips for Mastery
 
 * **Optimize Your Armor & Blocks:**
 
@@ -335,7 +363,7 @@ The **Attract to Sound** mod transforms how mobs interact with players and the e
 * **Manage Group AI:**
 
   * Draw a lone zombie out with a single-snowball toss rather than firing a bow (snowball = weight 1, arrow = weight 5).
-  * If you have access to TacZ Guns, attach suppressors to reduce decibels by up to 70 dB—shoot quietly through wool‐lined walls without alerting the entire dungeon.
+  * If you have access to gun integrations (TacZ on Forge/NeoForge, Point Blank on Fabric), attachments can reduce shot loudness per your configuration—shoot quietly through wool‐lined walls without alerting the entire dungeon.
 
 ---
 

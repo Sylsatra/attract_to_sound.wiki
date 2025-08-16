@@ -1,7 +1,32 @@
-
 # 🔗 Integrations
 
 The **Attract to Sound** mod supports seamless integration with several popular mods (and datapacks) that introduce guns, muskets, animations, and voice chat. Below you’ll find instructions and example configurations for each integration—complete with the correct CurseForge URLs and `modid:` prefixes. Wherever you see example sound IDs (e.g. `musketmod:musket_fire`), replace them with the actual IDs used by your version of the mod.
+
+---
+
+### Platform Compatibility Matrix
+
+- **TacZ Guns** → Forge/NeoForge only. See Configuration → [TacZ](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#71-tacz-gun-mod).
+- **Point Blank** → Fabric only. See Configuration → [Point Blank (Fabric)](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#73-point-blank-fabric).
+- **Simple Voice Chat** → Forge/NeoForge and Fabric (defaults differ). See Configuration → [Simple Voice Chat](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#72-simple-voice-chat-mod).
+- **Plasmo Voice add-on (Forge/NeoForge)** → Optional; integrates if present.
+
+---
+
+## 🔫 Point Blank (Fabric) Integration
+
+* **Mod & Download:**
+  [Point Blank](https://modrinth.com/mod/point-blank) (Fabric)
+
+* **What it does:**
+
+  * Fabric-specific gun integration: gunshot and reload sound events with configurable ranges and weights.
+  * Supports attachment sound reductions and muzzle flash visual detection reductions.
+
+* **How to enable:**
+
+  * Install Point Blank on Fabric, then configure ranges/weights and reductions via Attract to Sound’s config.
+  * See Configuration → [Point Blank (Fabric)](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#73-point-blank-fabric) for exact keys and defaults.
 
 ---
 
@@ -14,6 +39,13 @@ The **Attract to Sound** mod supports seamless integration with several popular 
 
   * Allows mobs to detect and respond to your actual in-game voice.
   * Whispering (low volume) produces a short-range sound event, while normal talking produces a longer range.
+
+* **Platform defaults:**
+  * **Forge/NeoForge:** Whisper 20 blocks, Normal 40 blocks, `voiceChatWeight` 10.0
+  * **Fabric:** Whisper 8 blocks, Normal 32 blocks, `voiceChatWeight` 50.0
+  * See Configuration → [Simple Voice Chat](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#72-simple-voice-chat-mod).
+
+* **Forge/NeoForge add-on:** If present, a Plasmo Voice add-on can be loaded to integrate its voice events too.
 
 * **How to enable:**
 
@@ -29,6 +61,7 @@ The **Attract to Sound** mod supports seamless integration with several popular 
      ```
 
      > **Note:** No explicit sound IDs are required—Attract to Sound automatically listens for `simplevoicechat:voice` events under the hood.
+     > These values are examples. Platform-specific defaults differ; see the Configuration link above.
 
 * **Gameplay Tips:**
 
@@ -37,7 +70,7 @@ The **Attract to Sound** mod supports seamless integration with several popular 
 
 ---
 
-## 🔫 [TacZ Guns](https://www.curseforge.com/minecraft/mc-mods/timeless-and-classics-zero) Integration
+## 🔫 [TacZ Guns](https://www.curseforge.com/minecraft/mc-mods/timeless-and-classics-zero) Integration (Forge/NeoForge)
 
 * **Mod & Download:**
   [TacZ Guns](https://www.curseforge.com/minecraft/mc-mods/timeless-and-classics-zero) (modid: `tacz`)
@@ -47,13 +80,12 @@ The **Attract to Sound** mod supports seamless integration with several popular 
 
   * Integrates TacZ’s detailed gun sounds so that each shot and reload becomes a “decibel” sound event that attracts mobs.
   * Each weapon, ammo type, and attachment can be tuned for loudness and muffling.
+  * Muzzle flash visual detection uses a base range and subtracts any matching values from `taczMuzzleFlashReductions` for the equipped muzzle (clamped to ≥ 0).
 
 * **Prerequisites:**
 
   1. **TacZ Guns Mod** (place `tacz-<version>.jar` in your `mods/` folder).
   2. **Suffuse – Gunsmoke Datapack** (place the downloaded `suffuse_gunsmoke.zip` or folder into your world’s `datapacks/` directory).
-
-     * Suffuse is required so that TacZ’s weapon/attachment JSON definitions (including their `"decibels"` fields) load correctly.
 
 * **How to enable:**
   In `soundattract-common.toml`, add or update:
@@ -89,6 +121,8 @@ The **Attract to Sound** mod supports seamless integration with several popular 
   # Default decibel reduction if an attachment isn’t explicitly listed above
   taczAttachmentReductionDefault = 10.0
   ```
+
+> See Configuration → [TacZ](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#71-tacz-gun-mod) for exact keys and defaults.
 
 * **How It Works Internally:**
 

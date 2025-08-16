@@ -13,6 +13,20 @@ Welcome to the official wiki for the **Attract to Sound** mod. This mod transfor
 
 ---
 
+## 🆕 What's New
+
+- Added Plasmo Voice support (Forge/NeoForge, Fabric). See Configuration → [Simple Voice Chat](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#72-simple-voice-chat-mod).
+- New AI: mobs can break blocks to reach the player or sound source (disabled by default). See [Changelog](https://github.com/Sylsatra/attract_to_sound/wiki/Changelog).
+- Visibility tweak: mobs can see through blocks like glass/fence gates (configurable). See [Changelog](https://github.com/Sylsatra/attract_to_sound/wiki/Changelog).
+- Platform-specific Simple Voice Chat defaults documented (Forge/NeoForge vs Fabric). See Configuration → [Simple Voice Chat](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#72-simple-voice-chat-mod).
+- TacZ (Forge/NeoForge) muzzle-flash detection explained; example corrected. See Configuration → [TacZ](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#71-tacz-gun-mod).
+
+ ![Zombies mining through blocks to reach the player](./img/zombie_mining.png)
+- New Point Blank (Fabric) integration section with keys and defaults. See Configuration → [Point Blank (Fabric)](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#73-point-blank-fabric).
+- Integrations and Configuration guides updated for accuracy and parity across platforms. See [Integrations](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#7-integrations).
+
+---
+
 ## 📚 Wiki Navigation
 
 ### 1. Introduction & Overview
@@ -31,7 +45,7 @@ Welcome to the official wiki for the **Attract to Sound** mod. This mod transfor
 - [Configuration Guide](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration)  
   The complete breakdown of `soundattract-common.toml`: general options, AI tuning, muffling, camouflage, integrations, and advanced settings.
 - [Integrations](https://github.com/Sylsatra/attract_to_sound/wiki/Integrations)  
-  Detailed instructions for hooking into popular mods (TacZ Guns, Scorched Guns, Musket Mod, MrCrayfish’s Gun Mod, Simple Voice Chat, Parcool, etc.) and required datapacks.
+  Detailed instructions for hooking into popular mods (TacZ Guns, Point Blank (Fabric), Scorched Guns, Musket Mod, MrCrayfish’s Gun Mod, Simple Voice Chat, Parcool, etc.) and required datapacks.
 
 ### 4. Reference & Support
 - [Media & Links](https://github.com/Sylsatra/attract_to_sound/wiki/Media-and-Links)  

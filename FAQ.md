@@ -9,14 +9,21 @@ Find answers to the most common questions about **Attract to Sound**. If you nee
 **A:**
 Out of the box, Attract to Sound supports several popular mods (and datapacks). You can enable each integration in the configuration file (`soundattract-common.toml`). As of the latest version, the supported integrations are:
 
-* **Simple Voice Chat** (modid: `simplevoicechat`)
+* **Simple Voice Chat** (modid: `simplevoicechat`) — Forge/NeoForge and Fabric
   ‣ Download: [https://www.curseforge.com/minecraft/mc-mods/simple-voice-chat](https://www.curseforge.com/minecraft/mc-mods/simple-voice-chat)
   ‣ When enabled, mobs detect real‐time voice chat (whisper vs. normal talk).
+  ‣ Defaults differ by platform; see Configuration → [Simple Voice Chat](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#72-simple-voice-chat-mod). On Forge/NeoForge, an optional Plasmo Voice add‑on can also be picked up if present.
 
-* **TacZ Guns** (modid: `tacz`) + **Suffuse – Gunsmoke** datapack
+* **TacZ Guns** (modid: `tacz`) + **Suffuse – Gunsmoke** datapack — Forge/NeoForge only
   ‣ TacZ Guns: [https://www.curseforge.com/minecraft/mc-mods/timeless-and-classics-zero](https://www.curseforge.com/minecraft/mc-mods/timeless-and-classics-zero)
   ‣ Suffuse – Gunsmoke Datapack: [https://www.curseforge.com/minecraft/customization/suffuse-gunsmoke](https://www.curseforge.com/minecraft/customization/suffuse-gunsmoke)
   ‣ Enables detailed gunshot/reload decibel events based on TacZ JSONs.
+  ‣ See Configuration → [TacZ](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#71-tacz-gun-mod) for keys and defaults, including muzzle‑flash notes.
+
+* **Point Blank** — Fabric only
+  ‣ Download: [https://modrinth.com/mod/point-blank](https://modrinth.com/mod/point-blank)
+  ‣ Fabric gun integration with configurable shoot/reload ranges and weights, plus attachment reductions (sound and muzzle‑flash).
+  ‣ See Configuration → [Point Blank (Fabric)](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#73-point-blank-fabric).
 
 * **Scorched Guns** (modid: `scorchedguns`)
   ‣ Download: [https://www.curseforge.com/minecraft/mc-mods/scorched-guns](https://www.curseforge.com/minecraft/mc-mods/scorched-guns)
@@ -34,7 +41,7 @@ Out of the box, Attract to Sound supports several popular mods (and datapacks). 
   ‣ Download: [https://www.curseforge.com/minecraft/mc-mods/parcool](https://www.curseforge.com/minecraft/mc-mods/parcool)
   ‣ Lets you tie custom Parcool animations (dashes, rolls, etc.) to sound events.
 
-If you install any other mod that registers sounds or custom entities, simply whitelist its sound IDs under `soundIdWhitelist` or add its entity IDs to `attractedEntities`—Attract to Sound will pick them up automatically. See [[Configuration](https://chatgpt.com/g/g-p-683a6784c77481919bfc82992337340c-wiki2-0/c/Configuration)](./Configuration) for full details.
+If you install any other mod that registers sounds or custom entities, simply whitelist its sound IDs under `soundIdWhitelist` or add its entity IDs to `attractedEntities`—Attract to Sound will pick them up automatically. See the [Configuration Guide](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration) for full details.
 
 ---
 

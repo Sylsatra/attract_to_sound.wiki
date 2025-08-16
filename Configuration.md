@@ -52,7 +52,10 @@ The **Attract to Sound** mod is highly configurable. In this guide, you’ll fin
 
 * **`soundLifetimeTicks`** (int)
 
-  * Default: `600` (30 seconds)
+  * Defaults by platform:
+    - Forge: `1200` (60 seconds)
+    - NeoForge: `600` (30 seconds)
+    - Fabric: not applicable (Fabric does not define a global sound lifetime key)
   * How long (in ticks) a sound event remains “active” for mobs to detect.
 
 * **`scanCooldownTicks`** (int)
@@ -62,12 +65,18 @@ The **Attract to Sound** mod is highly configurable. In this guide, you’ll fin
 
 * **`minTpsForScanCooldown`** (double)
 
-  * Default: `15.0`
+  * Defaults by platform:
+    - Forge: `15.0`
+    - NeoForge: `15.0`
+    - Fabric: not applicable
   * If server TPS drops below this, `scanCooldownTicks` is automatically **increased** to alleviate CPU load.
 
 * **`maxTpsForScanCooldown`** (double)
 
-  * Default: `19.0`
+  * Defaults by platform:
+    - Forge: `19.0`
+    - NeoForge: `19.0`
+    - Fabric: not applicable
   * If TPS rises above this, `scanCooldownTicks` is automatically **decreased** (down to the defined minimum).
 
 * **`arrivalDistance`** (double)
@@ -77,12 +86,15 @@ The **Attract to Sound** mod is highly configurable. In this guide, you’ll fin
 
 * **`mobMoveSpeed`** (double)
 
-  * Default: `1.0`
+  * Default: `1.15`
   * Base speed multiplier for mobs moving toward a sound. (1.0 = vanilla speed; 2.0 = twice as fast, etc.)
 
 * **`maxSoundsTracked`** (int)
 
-  * Default: `10`
+  * Defaults by platform:
+    - Forge: `20`
+    - NeoForge: `10`
+    - Fabric: not applicable (handled differently)
   * Maximum number of concurrent “active” sounds any single mob can track.
 
 * **`soundNoveltyBonusWeight`** (double)
@@ -123,7 +135,10 @@ The **Attract to Sound** mod is highly configurable. In this guide, you’ll fin
 
 * **`maxGroupSize`** (int)
 
-  * Default: `64`
+  * Defaults by platform:
+    - Forge: `64`
+    - NeoForge: `64`
+    - Fabric: not applicable
   * Maximum number of mobs allowed in a single group.
 
 * **`leaderGroupRadius`** (double)
@@ -143,13 +158,17 @@ The **Attract to Sound** mod is highly configurable. In this guide, you’ll fin
 
 * **`numEdgeSectors`** (int)
 
-  * Default: `8`
+  * Defaults by platform:
+    - Forge: `8`
+    - NeoForge: `8`
+    - Fabric: not applicable
   * The circle around a leader is divided into this many “sectors.” Each sector’s outermost member becomes an **edge mob** (if `edgeMobSmartBehavior = true`).
 
-* **`groupAssignInterval`** (int)
+* **`groupUpdateInterval`** (int)
 
-  * Default: `200`
+  * Default (Forge/NeoForge): `200`
   * How often (in ticks) `MobGroupManager.updateGroups()` runs to recalculate which mobs belong to which groups. Lower = more responsive but higher CPU.
+  * Not applicable on Fabric.
 
 * **`maxLeaders`** (int)
 
@@ -310,12 +329,18 @@ specialMobProfilesRaw = [
 
 * **`minSoundLevelForPlayer`** (double)
 
-  * Default: `2.0`
+  * Defaults by platform:
+    - Forge: `0.1`
+    - NeoForge: `0.1`
+    - Fabric: not used (Fabric uses per-sound weights via `nonPlayerSoundIdList` / player sounds are governed by those weights)
   * Minimum “weight” (sound intensity) for player-generated sounds to count.
 
 * **`minSoundLevelForMob`** (double)
 
-  * Default: `1.5`
+  * Defaults by platform:
+    - Forge: `0.15`
+    - NeoForge: `0.15`
+    - Fabric: not used (Fabric uses per-sound weights via `nonPlayerSoundIdList`)
   * Minimum “weight” for mob-generated sounds (e.g., skeleton arrows, zombie footsteps).
 
 ---
@@ -333,38 +358,40 @@ specialMobProfilesRaw = [
 
 * **`maxMufflingBlocksToCheck`** (int)
 
-  * Default: `50`
-  * Maximum number of “muffling blocks” checked per sound raycast before giving up (to prevent infinite loops).
+  * Defaults by platform:
+    - Forge/NeoForge: `16` (range: 8–256)
+    - Fabric: not used
+  * Maximum number of blocks to check for muffling between sound source and mob.
 
 * **`mufflingFactorWool`** (double)
 
-  * Default: `1.0`
-  * How much each wool block reduces a sound’s effective range/weight. Higher = stronger dampening.
+  * Default (Forge/NeoForge): `0.15`
+  * Sound muffling factor applied per wool block along the path. Higher = stronger dampening.
 
 * **`mufflingFactorSolid`** (double)
 
-  * Default: `2.0`
-  * How much each solid (non-transparent) block reduces sound.
+  * Default (Forge/NeoForge): `0.35`
+  * Sound muffling factor for solid (non-transparent) blocks.
 
 * **`mufflingFactorNonSolid`** (double)
 
-  * Default: `0.5`
-  * How much each “non-solid” (e.g., doors, trapdoors) block reduces sound.
+  * Default (Forge/NeoForge): `0.7`
+  * Sound muffling factor for non-solid blocks (e.g., leaves, doors, trapdoors).
 
 * **`mufflingFactorThin`** (double)
 
-  * Default: `0.3`
-  * How much “thin” blocks (e.g., iron bars, fences) reduce sound.
+  * Default (Forge/NeoForge): `0.9`
+  * Sound muffling factor for thin blocks (e.g., panes, fences).
 
 * **`mufflingFactorLiquid`** (double)
 
-  * Default: `0.7`
-  * How much liquids (e.g., water, lava) reduce sound.
+  * Default (Forge/NeoForge): `0.5`
+  * Sound muffling factor for liquids (e.g., water, lava).
 
 * **`mufflingFactorAir`** (double)
 
-  * Default: `0.1`
-  * How much air (empty space) attenuates sound. Usually small.
+  * Default (Forge/NeoForge): `1.0`
+  * How much air (empty space) attenuates sound.
 
 ### 5.2 Custom Block Lists
 
@@ -400,11 +427,51 @@ Add any modded blocks whose categories should count as mufflers. Use their resou
   * Default: `[]`
   * Rarely used—treat special “invisible barrier” or modded “air-like” blocks as mufflers.
 
+### 5.3 Fabric-specific Muffling Settings
+
+Fabric uses explicit per-category enable flags and per-block range/weight reductions instead of the Forge/NeoForge factor model.
+
+* **`mufflingAreaRadius`** (int)
+
+  * Default: `0`
+  * Radius around the ray path to check for muffling blocks. 0 = only the direct line; 1 = 3x3; 2 = 5x5, etc.
+
+* **`woolMufflingEnabled`** (boolean) — default: `true`
+* **`customWoolBlocks`** (list) — default: `[]`
+* **`woolBlockRangeReduction`** (int) — default: `6`
+* **`woolBlockWeightReduction`** (double) — default: `0.6`
+
+* **`solidMufflingEnabled`** (boolean) — default: `true`
+* **`customSolidBlocks`** (list) — default: `[]`
+* **`solidBlockRangeReduction`** (int) — default: `4`
+* **`solidBlockWeightReduction`** (double) — default: `0.4`
+
+* **`nonSolidMufflingEnabled`** (boolean) — default: `true`
+* **`customNonSolidBlocks`** (list) — default: `[]`
+* **`nonSolidBlockRangeReduction`** (int) — default: `3`
+* **`nonSolidBlockWeightReduction`** (double) — default: `0.3`
+
+* **`thinMufflingEnabled`** (boolean) — default: `true`
+* **`customThinBlocks`** (list) — default: `[]`
+* **`thinBlockRangeReduction`** (int) — default: `2`
+* **`thinBlockWeightReduction`** (double) — default: `0.2`
+
+* **`liquidMufflingEnabled`** (boolean) — default: `true`
+* **`customLiquidBlocks`** (list) — default: `[]`
+* **`liquidBlockRangeReduction`** (int) — default: `1`
+* **`liquidBlockWeightReduction`** (double) — default: `0.1`
+
+Note: Fabric does not have `mufflingFactorAir` / `customAirBlocks`.
+
 ---
 
 ## 6 Stealth & Detection Settings
 
 > **Located under** `[COMMON.stealth]` and its sub-sections in `soundattract-common.toml`.
+>
+> **Platform note:**
+> - All platforms (Forge/NeoForge/Fabric) define global stealth and detection options.
+> - Additionally, Fabric supports per-mob overrides via `specialMobProfilesRaw` → `detectionOverrides` (see section `3 Mob Profiles`).
 > We have four sub-categories here:
 >
 > 1. **General Stealth**
@@ -421,12 +488,14 @@ Add any modded blocks whose categories should count as mufflers. Use their resou
 
 * **`stealthCheckInterval`** (int)
 
-  * Default: `20`
+  * Default: `20` (Forge/NeoForge)
+  * Fabric: `30`
   * How often (in ticks) the server recalculates “can the mob see the player?” This is separate from sound scanning.
 
 * **`stealthGracePeriodTicks`** (int)
 
-  * Default: `40`
+  * Default: `40` (Forge/NeoForge)
+  * Fabric equivalent key: `targetLossGracePeriodTicks` = `60`
   * If a player briefly breaks line-of-sight (e.g., ducking behind a pillar), the mob “remembers” visibility for this many ticks before completely forgetting the target.
 
 * **`minStealthDetectionRange`** (double)
@@ -447,17 +516,20 @@ These base values apply **before** any camouflage/movement/weather modifiers:
 
 * **`standingDetectionRangePlayer`** (double)
 
-  * Default: `32.0`
+  * Default: `32.0` (Forge/NeoForge)
+  * Fabric base: `standingDetectionRange = 32.0` and `standingDetectionRangeCamouflage = 1.0`
   * Base range for a standing player (no camouflage).
 
 * **`sneakingDetectionRangePlayer`** (double)
 
-  * Default: `16.0`
+  * Default: `16.0` (Forge/NeoForge)
+  * Fabric base: `sneakDetectionRange = 12.0` and `sneakDetectionRangeCamouflage = 1.0`
   * Base range for a sneaking (crouched) player.
 
 * **`crawlingDetectionRangePlayer`** (double)
 
-  * Default: `8.0`
+  * Default: `8.0` (Forge/NeoForge)
+  * Fabric base: `crawlDetectionRange = 4.0` and `crawlDetectionRangeCamouflage = 1.0`
   * Base range for a crawling (shift+forward) player.
 
 ---
@@ -468,25 +540,29 @@ These base values apply **before** any camouflage/movement/weather modifiers:
 
 * **`neutralLightLevel`** (int)
 
-  * Default: `8`
+  * Default: `8` (Forge/NeoForge)
+  * Fabric: `7.0`
   * Light level at which no brightness-based stealth bonus/penalty applies.
   * When block light + sky light > this value → better visibility to mobs (range increases).
   * When < this value → player is darker, easier to hide.
 
 * **`lightLevelSensitivity`** (double)
 
-  * Default: `0.1`
+  * Default: `0.1` (Forge/NeoForge)
+  * Fabric: `0.8`
   * How strongly light level affects detection range.
   * Each 1 unit of light above `neutralLightLevel` multiplies detection by `(1 + lightLevelSensitivity)`; below → multiplies by `(1 - lightLevelSensitivity)`.
 
 * **`minLightFactor`** (double)
 
-  * Default: `0.5`
+  * Default: `0.5` (Forge/NeoForge)
+  * Fabric: `0.2`
   * The smallest multiplier allowed when in total darkness. Example: If light is 0, detection range is `base × minLightFactor`.
 
 * **`maxLightFactor`** (double)
 
-  * Default: `1.5`
+  * Default: `1.5` (Forge/NeoForge)
+  * Fabric: `3.0`
   * The largest multiplier allowed under very bright (e.g., sunlight) conditions.
 
 #### 6.3.2 Weather (Rain/Thunder)
@@ -751,6 +827,12 @@ These base values apply **before** any camouflage/movement/weather modifiers:
 ## 7 Integrations
 
 > **Located under** `[COMMON.integrations]` in `soundattract-common.toml`.
+>
+> **Platform notes:**
+> - TacZ: Forge/NeoForge only. Not applicable on Fabric.
+> - Simple Voice Chat: available on all platforms (defaults differ on Fabric).
+> - Point Blank: Fabric integration provided (Forge/NeoForge use TacZ by default).
+
 
 ### 7.1 TacZ Gun Mod
 
@@ -759,25 +841,30 @@ These base values apply **before** any camouflage/movement/weather modifiers:
   * Default: `false`
   * If `true`, mobs will detect TacZ reload and shooting sounds.
 
+
 * **`taczReloadRange`** (double)
 
   * Default: `30.0`
   * Detection range (blocks) for TacZ reload events.
+
 
 * **`taczReloadWeight`** (double)
 
   * Default: `10.0`
   * Sound weight for TacZ reload.
 
+
 * **`taczShootRange`** (double)
 
   * Default: `40.0`
   * Detection range (blocks) for TacZ shoot events.
 
+
 * **`taczShootWeight`** (double)
 
   * Default: `20.0`
   * Sound weight for TacZ shoot.
+
 
 * **`taczGunShootDecibels`** (string list)
 
@@ -792,6 +879,7 @@ These base values apply **before** any camouflage/movement/weather modifiers:
     ```
   * Each is `"soundId;decibelValue"`. Used to map TacZ gun registry sounds to decibel levels.
 
+
 * **`taczAttachmentReductions`** (string list)
 
   * Default: `[]`
@@ -805,20 +893,27 @@ These base values apply **before** any camouflage/movement/weather modifiers:
     ```
   * Each is `"attachmentId;reductionValue"`. Lower decibel => less audible.
 
+
 * **`taczAttachmentReductionDefault`** (double)
 
   * Default: `10.0`
   * Default reduction to apply if a TacZ gun’s attachment is not explicitly listed above.
+
 
 * **`gunshotBaseDetectionRange`** (double)
 
   * Default: `128.0`
   * The base visual detection range (in blocks) when a gunshot occurs, before muzzle attachments are factored in.
 
+
 * **`gunshotDetectionDurationTicks`** (int)
 
   * Default: `60`
   * How long (in ticks) the increased detection from a gunshot lasts. 20 ticks = 1 second.
+
+> Note:
+> For TacZ muzzle-flash visibility checks, final flash detection range is computed as `gunshotBaseDetectionRange` minus any matching values from `taczMuzzleFlashReductions` for the equipped muzzle attachment. The result is clamped to a minimum of 0.
+
 
 * **`taczMuzzleFlashReductions`** (string list)
 
@@ -826,40 +921,155 @@ These base values apply **before** any camouflage/movement/weather modifiers:
   * Example:
 
     ```toml
-    taczAttachmentReductions = [
+    taczMuzzleFlashReductions = [
             "tacz:muzzle_silencer_mirage;100.0",
             "tacz:muzzle_silencer_vulture;110.0",
             "tacz:muzzle_silencer_knight_qd;105.0",
     ]
     ```
-  * Each is `"attachmentId;reductionValue"`. Tacz attachment VISUAL FLASH reduction. A positive value reduces flash range, a negative value INCREASES it (e.g., for muzzle brakes)., Format: 'modid:item;reduction_amount'
+  * Each is `"attachmentId;reductionValue"`. TacZ attachment visual flash reduction. Positive values reduce flash range; negative values increase it (e.g., muzzle brakes). Format: `modid:item;reduction_amount`.
+
 
 ### 7.2 Simple Voice Chat Mod
 
 * **`enableVoiceChatIntegration`** (boolean)
 
-  * Default: `false`
+  * Defaults by platform:
+    - Forge/NeoForge: `false`
+    - Fabric: `true`
   * If `true`, mobs will detect player voice chat audio (“speaking” in Simple Voice Chat).
+
 
 * **`voiceChatWhisperRange`** (int)
 
-  * Default: `20`
+  * Defaults by platform:
+    - Forge/NeoForge: `20`
+    - Fabric: `8`
   * Range (blocks) for detecting “whisper” voice chat.
+
 
 * **`voiceChatNormalRange`** (int)
 
-  * Default: `40`
+  * Defaults by platform:
+    - Forge/NeoForge: `40`
+    - Fabric: `32`
   * Range (blocks) for normal (unamplified) voice chat.
+
 
 * **`voiceChatWeight`** (double)
 
-  * Default: `10.0`
+  * Defaults by platform:
+    - Forge/NeoForge: `10.0`
+    - Fabric: `50.0`
   * Sound weight for voice chat events.
+
+
+> Platform note (Plasmo Voice):
+> On Forge/NeoForge, the mod can optionally load a Plasmo Voice add-on if present to integrate voice events. On Fabric, the integration uses the Fabric-compatible voice chat plugin API; Plasmo Voice availability differs.
+
+
+### 7.3 Point Blank (Fabric)
+
+> Fabric-only integration for the Point Blank mod. Not applicable on Forge/NeoForge (use TacZ section above).
+
+
+* **`enablePointBlankIntegration`** (boolean)
+
+  * Default (Fabric): `true`
+  * If `true`, custom gun sounds from Point Blank are mapped to Attract to Sound events.
+
+
+* **`pointblankReloadRange`** (double)
+
+  * Default (Fabric): `9.0`
+  * Fallback detection range for reload sounds when a gun-specific value isn’t found.
+
+
+* **`pointblankReloadWeight`** (int)
+
+  * Default (Fabric): `9`
+  * Fallback sound weight for reload events.
+
+
+* **`pointblankShootRange`** (double)
+
+  * Default (Fabric): `128.0`
+  * Fallback detection range for shoot sounds; known guns use their decibel value.
+
+
+* **`pointblankShootWeight`** (int)
+
+  * Default (Fabric): `10`
+  * Fallback sound weight for shoot events; known guns use `decibels/10.0`.
+
+
+* **`pointblankBaseAttachmentReduction`** (double)
+
+  * Default (Fabric): `0.0`
+  * Flat decibel reduction applied to all gunshots prior to per-attachment adjustments.
+
+
+* **`gunshotBaseDetectionRange`** (double)
+
+  * Default (Fabric): `128.0`
+  * Base visual detection range when a gunshot occurs (before muzzle attachments).
+
+
+* **`gunshotDetectionDurationTicks`** (int)
+
+  * Default (Fabric): `60`
+  * Duration (ticks) for the increased gunshot detection window.
+
+
+* **`pointblankGunShootRanges`** (string list)
+
+  * Default (example subset on Fabric):
+
+    ```toml
+    pointblankGunShootRanges = [
+      "pointblank:glock17;128.0",
+      "pointblank:deserteagle;140.0",
+      "pointblank:m4a1;118.0",
+      "pointblank:ak74;128.0",
+      "pointblank:javelin;200.0"
+    ]
+    ```
+  * Entries are `"modid:item;decibels"`. You can add custom guns here.
+
+
+* **`pointblankAttachmentSoundReductions`** (string list)
+
+  * Default (Fabric): includes common suppressors, e.g.:
+
+    ```toml
+    pointblankAttachmentSoundReductions = [
+      "pointblank:ar_suppressor;40.0",
+      "pointblank:ak_suppressor;40.0",
+      "pointblank:smg_suppressor;40.0"
+    ]
+    ```
+  * Each entry is `"attachmentId;reductionValue"` (decibels reduced).
+
+
+* **`pointblankMuzzleFlashReductions`** (string list)
+
+  * Default (Fabric): mirrors common suppressors, e.g.:
+
+    ```toml
+    pointblankMuzzleFlashReductions = [
+      "pointblank:ar_suppressor;90.0",
+      "pointblank:ak_suppressor;90.0",
+      "pointblank:smg_suppressor;90.0"
+    ]
+    ```
+  * Positive reduces flash range; negative would increase it (for muzzle brakes).
+
 
 ---
 
 ## 8 🛠️ Advanced Customization & Quick Reference
 
+{{ ... }}
 Use this as a **cheat-sheet** for quickly tuning the most common parameters. All names and descriptions correspond exactly to fields in `soundattract-common.toml`.
 
 ### 8.1 AI & Sound
@@ -977,12 +1187,24 @@ Use this as a **cheat-sheet** for quickly tuning the most common parameters. All
   * `taczGunShootDecibels`
   * `taczAttachmentReductions`
   * `taczAttachmentReductionDefault`
+  * `taczMuzzleFlashReductions` (used with global `gunshotBaseDetectionRange`)
 
 * **Simple VC:**
 
   * `enableVoiceChatIntegration`
   * `voiceChatWhisperRange` / `voiceChatNormalRange`
   * `voiceChatWeight`
+
+* **Point Blank (Fabric):**
+
+  * `enablePointBlankIntegration`
+  * `pointblankReloadRange` / `pointblankReloadWeight`
+  * `pointblankShootRange` / `pointblankShootWeight`
+  * `pointblankBaseAttachmentReduction`
+  * `gunshotBaseDetectionRange` / `gunshotDetectionDurationTicks`
+  * `pointblankGunShootRanges`
+  * `pointblankAttachmentSoundReductions`
+  * `pointblankMuzzleFlashReductions`
 
 ---
 
@@ -1059,12 +1281,22 @@ camouflageSets = [
 
 ### 9.5 Enable Simple Voice Chat Integration
 
+> Defaults differ by platform. Choose the block that matches your platform.
+
 ```toml
-# ───────── Simple VC ─────────
+# ───────── Simple VC (Forge/NeoForge) ─────────
 enableVoiceChatIntegration = true
 voiceChatWhisperRange = 20
 voiceChatNormalRange = 40
 voiceChatWeight = 10.0
+```
+
+```toml
+# ───────── Simple VC (Fabric) ─────────
+enableVoiceChatIntegration = true
+voiceChatWhisperRange = 8
+voiceChatNormalRange = 32
+voiceChatWeight = 50.0
 ```
 
 ### 9.6 Fine-Tune Edge Mob Scout Timing

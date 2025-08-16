@@ -27,6 +27,10 @@ The **Attract to Sound** mod brings a new dimension of realism and challenge to 
     2. **Weight**: How “intense” or “urgent” the sound is (determines how likely mobs are to prioritize it).
   * Louder actions (e.g., breaking obsidian, TNT explosions) attract mobs from farther away and “override” quieter sounds (e.g., walking on grass).
 
+ ![Mobs swarming toward an explosion source](./img/mobs_attracted_to_explosion.png)
+
+ ![Piston activity drawing nearby mobs](./img/mobs_attracted_to_piston.png)
+
 * **Dynamic Sound Lifetime**
 
   * Every sound event remains “active” for a configurable number of ticks (default: 600 ticks = 30 seconds). Mobs only track recent, relevant noises.
@@ -228,6 +232,8 @@ The **Attract to Sound** mod brings a new dimension of realism and challenge to 
   * If `enableEnchantmentPenalty = true` and your armor or held item is visibly enchanted (with no concealment enchant), your detection range is multiplied by `armorEnchantmentPenaltyFactor` (default: 1.15 per piece) or `heldItemEnchantmentPenaltyFactor` (default: 1.15 for one held item).
   * Multiple enchantments stack multiplicatively (e.g., two enchanted armor pieces = 1.15 × 1.15 ≈ 1.3225).
 
+ ![Concealment enchantment hides glint to avoid penalties](./img/enchantment_concealment.png)
+
 ### 4.6 Mob Field of View
 * Mobs now have a realistic FOV. (Any mob NOT in this list will use the default FOV (200 horizontal, 135 vertical).)
                         // --- 360° OMNI-DIRECTIONAL VISION ---
@@ -305,25 +311,31 @@ The **Attract to Sound** mod brings a new dimension of realism and challenge to 
                         "minecraft:hoglin, 160.0, 100.0",      
                         "minecraft:zoglin, 160.0, 100.0",      
                         "minecraft:shulker, 270.0, 45.0"     
-
-* Some mobs do not have a FOV by default (Warden, Ender Dragon, Wither)
-* Hitting a mob from outside of the FOV will deal 20% increased damage.
 ---
 
 ## 🗣️ 5. Voice Chat Integration ([Simple Voice Chat](https://modrinth.com/mod/simple-voice-chat))
 
 * **If [Simple Voice Chat](https://modrinth.com/mod/simple-voice-chat) is installed**:
-
-  * **Whisper Mode**: short range (default: 20 blocks)
-  * **Normal Talking**: longer range (default: 40 blocks)
-  * Mobs assign these as “sound events” with configurable weights (`voiceChatWeight`, default: 10.0).
+  
+  * **Forge/NeoForge defaults**
+    - Whisper range: 20 blocks
+    - Normal range: 40 blocks
+    - `voiceChatWeight`: 10.0
+  * **Fabric defaults**
+    - Whisper range: 8 blocks
+    - Normal range: 32 blocks
+    - `voiceChatWeight`: 50.0
+  * Mobs assign these as “sound events” with configurable weights.
+  * Plasmo Voice note (Forge/NeoForge): if present, an optional add-on can be loaded to integrate voice events.
+  * Available on both Forge/NeoForge and Fabric (defaults differ; see Configuration → [Simple Voice Chat](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#72-simple-voice-chat-mod)).
+  
   * Allows you to **literally whisper** to teammates without swarming zombies, or broadcast your location if you shout.
 
 ---
 
-## 🔫 6. TacZ Gun & Attachment Integration
+## 🔫 6. TacZ Gun & Attachment Integration (Forge/NeoForge)
 
-* **If [[TacZ Guns](https://www.curseforge.com/minecraft/mc-mods/tacz-guns)](https://www.curseforge.com/minecraft/mc-mods/tacz-guns) is installed**:
+* **If [[TacZ Guns](https://www.curseforge.com/minecraft/mc-mods/tacz-guns)](https://www.curseforge.com/minecraft/mc-mods/tacz-guns) is installed (Forge/NeoForge)**:
 
   * **Gunshot Sounds**: configurable range (default: 40 blocks) and weight (default: 20.0).
   * **Reload Sounds**: slightly quieter (default: 30‐block range, weight: 10.0).
@@ -332,8 +344,21 @@ The **Attract to Sound** mod brings a new dimension of realism and challenge to 
 
     * Example: `"tacz:springfield1873:161.0"` means the rifle’s shooting sound has a “161 dB” baseline that translates to a sound weight of 16.1.
     * Adding `tacz:muzzle_silencer_vulture;110.0` reduces decibels of any attached suppressor by 110 dB, making shots much quieter.
-    * Shooting a gun will create a flash, which will reveal your position. Please use a muzzle to hide the flash.
+    * Muzzle flash visual detection uses a base range and subtracts any matching values from `taczMuzzleFlashReductions` for the equipped muzzle (clamped to ≥ 0).
   * Mobs will focus on high‐decibel gunshots first, enabling tactical suppression and stealth‐takedowns.
+
+> Fabric note: TacZ is not available on Fabric. See Point Blank integration below for Fabric guns.
+
+> See Configuration → [TacZ](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#71-tacz-gun-mod) for keys and defaults.
+
+## 🔫 6.1 Point Blank Integration (Fabric)
+
+* **If [Point Blank](https://modrinth.com/mod/point-blank) is installed (Fabric)**:
+
+  * **Gunshot/Reload Sounds**: configurable ranges and weights similar to TacZ, using Fabric-specific defaults.
+  * **Attachment Sound Reductions** and **Muzzle Flash Reductions** supported.
+  * Uses a base visual detection range for muzzle flash, reduced by configured attachment values.
+  * See Configuration → [Point Blank (Fabric)](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#73-point-blank-fabric) for exact keys and defaults.
 
 ---
 
@@ -387,7 +412,7 @@ The **Attract to Sound** mod brings a new dimension of realism and challenge to 
 
 * **Works in Singleplayer & Any Server Type**
 
-  * Self‐contained: no external dependencies except optional integration mods (Simple Voice Chat, TacZ).
+  * Self‐contained: no external dependencies except optional integration mods (Simple Voice Chat, TacZ, Point Blank on Fabric).
   * Compatible with both vanilla multiplayer and modded servers (Forge/Fabric).
 
 ---
