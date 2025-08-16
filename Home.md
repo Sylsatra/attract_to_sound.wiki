@@ -67,7 +67,7 @@ Welcome to the official wiki for the **Attract to Sound** mod. This mod transfor
 - **Report Bugs / Request Features:**  
   Open an issue on GitHub: https://github.com/Sylsatra/attract_to_sound/issues  
 - **Join the Community:**  
-  Stay tuned for our Discord link (coming soon), or ask questions on the CurseForge/Modrinth discussion boards.
+  Stay tuned for our [Discord link](https://discord.gg/TDmkjzb9F9), or ask questions on the CurseForge/Modrinth discussion boards.
 
 ---
 
