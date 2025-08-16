@@ -260,7 +260,7 @@ After modifying any of these values, save the file and **restart Minecraft** to 
      ```toml
      maxGroupSize       = 32      # Reduce group sizes from default 64 to lighten CPU load
      groupAssignInterval = 300    # Increase from 200 ticks so groups re‐evaluate less often
-     edgeMobSmartBehavior = false # Turning off smart edge AI cuts down on extra raycasts
+     edgeMobSmartBehavior = true  # Turning on smart edge AI cuts down on extra raycasts
      ```
 
 3. **Limit Muffling Complexity**
