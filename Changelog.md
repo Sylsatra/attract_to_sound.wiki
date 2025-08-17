@@ -6,6 +6,9 @@ Stay up to date with the latest changes, improvements, and fixes in **Attract to
 
 ## Recent Releases
 
+## v4.0.7 for Forge 1.20.1 (2025-08-17)
+- Enhance the simple voice chat integration by dynamically adjusting the range based on the speaker's volume.
+
 ## v4.0.6 for Forge 1.20.1 (2025-08-16)
 - Added support for Plasmo Voice.
 
