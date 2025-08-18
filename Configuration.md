@@ -964,6 +964,25 @@ These base values apply **before** any camouflage/movement/weather modifiers:
   * Sound weight for voice chat events.
 
 
+* **`voiceChatDbThresholdMap`** (string list)
+
+  * New in 4.0.7: dynamically scales the effective voice chat range based on live mic loudness.
+  * Each entry is `"threshold:multiplier"`.
+    - `threshold`: normalized dB in `0…127`.
+    - `multiplier`: applied to the base whisper/normal range.
+  * Processing: read dBFS in `-127…0`, normalize to `normDb = dbFS + 127` (so `0…127`), then pick the first mapping with `normDb >= threshold`.
+  * Default mapping if unset/empty: `50:1.0`, `30:0.7`, `10:0.3` (below `10` → effectively 0).
+  * Example:
+    ```toml
+    voiceChatDbThresholdMap = [
+      "70:1.3",  # very loud → extend range ~30%
+      "50:1.0",  # normal speaking → base range
+      "30:0.7",  # quiet → 70% of base
+      "10:0.3"   # near-silence → 30% of base
+    ]
+    ```
+
+
 > Platform note (Plasmo Voice):
 > On Forge/NeoForge, the mod can optionally load a Plasmo Voice add-on if present to integrate voice events. On Fabric, the integration uses the Fabric-compatible voice chat plugin API; Plasmo Voice availability differs.
 
@@ -1194,6 +1213,7 @@ Use this as a **cheat-sheet** for quickly tuning the most common parameters. All
   * `enableVoiceChatIntegration`
   * `voiceChatWhisperRange` / `voiceChatNormalRange`
   * `voiceChatWeight`
+  * `voiceChatDbThresholdMap`
 
 * **Point Blank (Fabric):**
 
@@ -1289,6 +1309,12 @@ enableVoiceChatIntegration = true
 voiceChatWhisperRange = 20
 voiceChatNormalRange = 40
 voiceChatWeight = 10.0
+# Optional dB→multiplier map (dynamic range scaling)
+voiceChatDbThresholdMap = [
+  "50:1.0",
+  "30:0.7",
+  "10:0.3"
+]
 ```
 
 ```toml
@@ -1297,6 +1323,12 @@ enableVoiceChatIntegration = true
 voiceChatWhisperRange = 8
 voiceChatNormalRange = 32
 voiceChatWeight = 50.0
+# Optional dB→multiplier map (dynamic range scaling)
+voiceChatDbThresholdMap = [
+  "50:1.0",
+  "30:0.7",
+  "10:0.3"
+]
 ```
 
 ### 9.6 Fine-Tune Edge Mob Scout Timing

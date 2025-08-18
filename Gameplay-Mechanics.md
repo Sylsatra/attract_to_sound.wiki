@@ -70,6 +70,12 @@ The **Attract to Sound** mod transforms how mobs interact with players and the e
 * Whispering is safer; normal speech carries farther and has higher weight on Fabric by default.
 * See Configuration → [Simple Voice Chat](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#72-simple-voice-chat-mod) for keys and defaults.
 
+#### How it works (dB map)
+
+* The mod reads peak mic loudness in dBFS (−127…0), normalizes to `normDb = dbFS + 127` (0…127), then looks up `voiceChatDbThresholdMap`.
+* It picks the first entry whose `threshold ≤ normDb` and multiplies the base voice range (whisper/normal) by that `multiplier`.
+* Default map: `50:1.0`, `30:0.7`, `10:0.3` (below 10 → essentially ignored). You can customize these in `soundattract-common.toml`.
+
 ### 1.5 Gun Integrations (Platform-specific)
 
 * Forge/NeoForge: TacZ Guns integration

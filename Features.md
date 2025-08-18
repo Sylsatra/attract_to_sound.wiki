@@ -325,9 +325,14 @@ The **Attract to Sound** mod brings a new dimension of realism and challenge to 
     - Whisper range: 8 blocks
     - Normal range: 32 blocks
     - `voiceChatWeight`: 50.0
-  * Mobs assign these as “sound events” with configurable weights.
+  * **Dynamic range via dB map (new):**
+    - Your actual attraction range scales with live microphone loudness using `voiceChatDbThresholdMap`.
+    - We read peak audio level (dBFS, clamped −127…0), normalize to `normDb = dbFS + 127` (0…127), then choose the first mapping whose threshold ≤ `normDb` to compute a multiplier.
+    - Final range = base range × chosen multiplier. Example defaults: `50:1.0`, `30:0.7`, `10:0.3` (below 10 → 0).
+    - See Configuration → [Simple Voice Chat](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#72-simple-voice-chat-mod) for format and examples.
+  * Mobs assign voice as a “sound event” with configurable weight.
   * Plasmo Voice note (Forge/NeoForge): if present, an optional add-on can be loaded to integrate voice events.
-  * Available on both Forge/NeoForge and Fabric (defaults differ; see Configuration → [Simple Voice Chat](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#72-simple-voice-chat-mod)).
+  * Available on both Forge/NeoForge and Fabric (defaults differ; see Configuration).
   
   * Allows you to **literally whisper** to teammates without swarming zombies, or broadcast your location if you shout.
 
