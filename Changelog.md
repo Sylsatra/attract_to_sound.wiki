@@ -5,6 +5,8 @@ Stay up to date with the latest changes, improvements, and fixes in **Attract to
 ---
 
 ## Recent Releases
+## v4.0.8 for Forge 1.20.1 (2025-08-25)
+- Performance fix mostly.
 
 ## v4.0.7 for Forge 1.20.1 (2025-08-17)
 - Enhanced Simple Voice Chat integration: range now scales dynamically with speaker volume via dB threshold map.
