@@ -5,6 +5,15 @@ Stay up to date with the latest changes, improvements, and fixes in **Attract to
 ---
 
 ## Recent Releases
+## v4.0.9 for Forge 1.20.1, Fabric 1.20.1/1.21.1, NeoForge 1.21.1
+- Major refactor and performance overhaul.
+- Startup lag fix: configurable `initialGroupComputationDelay` (default 50 ticks) before the first mob group scan.
+- Sound tracking optimized: prioritize async results and add per-tick caching in `AttractionGoal`.
+- Follower AI respects `groupDistance`, reducing unnecessary pathfinding.
+- Per-dimension mob grouping (`MobGroupManager`): independent leader caps per dimension.
+- Automatic config migration with `configSchemaVersion`; performance settings reorganized under a `performance` section.
+- Build fixes: removed illegal `@Override` in `AttractionGoal#getCachedNearestSound`; added missing imports in `SoundTracker`.
+
 ## v4.0.8 for Neoforge 1.21.1 (2025-08-26)
 - Performance fix mostly.
 

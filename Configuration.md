@@ -19,6 +19,16 @@ The **Attract to Sound** mod is highly configurable. In this guide, you’ll fin
 * **Inline Documentation:**
   Every option in the TOML is commented. Before changing any value, read its inline comment in the file for tips on valid ranges and usage.
 
+## 🔁 Config Versioning & Migration (v4.0.9+)
+
+> The mod now supports automatic configuration migration.
+
+* **`configSchemaVersion`**
+  * A version field stored in `soundattract-common.toml` and used internally to migrate older configs.
+  * When upgrading, renamed or newly added keys are migrated/added automatically with safe defaults.
+  * You typically do not need to edit this value manually.
+* Existing configs do not need to be deleted. If issues arise, back up your file and let the mod regenerate it to compare differences.
+
 ---
 
 ## 🗂️ Configuration Overview
@@ -31,7 +41,11 @@ The **Attract to Sound** mod is highly configurable. In this guide, you’ll fin
 6. [[Stealth & Detection Settings](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#6-stealth--detection-settings)]
 7. [[Integrations](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#7-integrations)]
 8. [[🛠️ Advanced Customization & Quick Reference](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#8-%F0%9F%9B%A0%EF%B8%8F-advanced-customization--quick-reference)]
+   - [[8.0 Glossary & Units](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#80-glossary--units)]
 9. [[📝 Example Config Snippets](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#9-%F0%9F%93%9D-example-config-snippets)]
+   - [[9.9 Scorched Guns Quick Example](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#99-scorched-guns-quick-example)]
+   - [[9.10 Ewewukek’s Musket Mod Quick Example](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#910-ewewukeks-musket-mod-quick-example)]
+   - [[9.11 MrCrayfish’s Gun Mod (Unofficial) Quick Example](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#911-mrcrayfishs-gun-mod-unofficial-quick-example)]
 10. [[🆘 Troubleshooting](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#10-%F0%9F%86%98-troubleshooting)]
 
 ---
@@ -174,6 +188,7 @@ The **Attract to Sound** mod is highly configurable. In this guide, you’ll fin
 
   * Default: `16`
   * Maximum number of allowed group leaders on the server simultaneously.
+  * v4.0.9: Applied per dimension (each dimension maintains its own leader cap).
 
 * **`edgeMobSmartBehavior`** (boolean)
 
@@ -183,6 +198,21 @@ The **Attract to Sound** mod is highly configurable. In this guide, you’ll fin
     1. They detect peripheral sounds and start a “delayed relay.”
     2. If the edge mob returns within the relay window, the leader ignores that sound.
     3. If the edge mob fails to return (distracted/dead), the leader **then** leads the entire group to investigate.
+
+### 2.3 Performance & Startup (v4.0.9)
+
+* **`initialGroupComputationDelay`** (int)
+
+  * New in v4.0.9. Defers the first full mob group computation after world/server start to prevent a startup spike. Increase if you notice a brief lag right after loading into a world.
+
+* **Per-dimension mob grouping**
+
+  * Groups and leader limits are tracked per dimension. This reduces cross-dimension contention and improves scalability on servers with multiple active dimensions.
+
+* **Behavioral performance improvements**
+
+  * Async sound tracking and per-tick decision caching in `AttractionGoal` reduce redundant scans (no config required).
+  * Followers now respect `groupDistance` more consistently, reducing unnecessary path recalculations.
 
 ---
 
@@ -861,11 +891,6 @@ These base values apply **before** any camouflage/movement/weather modifiers:
 
 
 * **`taczShootWeight`** (double)
-
-  * Default: `20.0`
-  * Sound weight for TacZ shoot.
-
-
 * **`taczGunShootDecibels`** (string list)
 
   * Default: `[]`
@@ -873,8 +898,8 @@ These base values apply **before** any camouflage/movement/weather modifiers:
 
     ```toml
     taczGunShootDecibels = [
-      "scguns:item.rifle.fire:150.0;15.0",
-      "scguns:item.pistol.fire:120.0;12.0"
+      "tacz:ak47;158.9",
+      "tacz:deserteagle;154.3"
     ]
     ```
   * Each is `"soundId;decibelValue"`. Used to map TacZ gun registry sounds to decibel levels.
@@ -887,8 +912,8 @@ These base values apply **before** any camouflage/movement/weather modifiers:
 
     ```toml
     taczAttachmentReductions = [
-      "scguns:attachment.suppressor:70.0",
-      "scguns:attachment.flash_hider:20.0"
+      "tacz:suppressor;35.0",
+      "tacz:flash_hider;15.0"
     ]
     ```
   * Each is `"attachmentId;reductionValue"`. Lower decibel => less audible.
@@ -927,40 +952,37 @@ These base values apply **before** any camouflage/movement/weather modifiers:
             "tacz:muzzle_silencer_knight_qd;105.0",
     ]
     ```
-  * Each is `"attachmentId;reductionValue"`. TacZ attachment visual flash reduction. Positive values reduce flash range; negative values increase it (e.g., muzzle brakes). Format: `modid:item;reduction_amount`.
-
-
-### 7.2 Simple Voice Chat Mod
+  * Each is "`attachmentId;reductionValue`". TacZ attachment visual flash reduction. Positive values reduce flash range; negative values increase it (e.g., muzzle brakes). Format: `modid:item;reduction_amount`.
 
 * **`enableVoiceChatIntegration`** (boolean)
 
-  * Defaults by platform:
-    - Forge/NeoForge: `false`
-    - Fabric: `true`
+  * **Defaults by platform:**
+    - **Forge/NeoForge:** `false`
+    - **Fabric:** `true`
   * If `true`, mobs will detect player voice chat audio (“speaking” in Simple Voice Chat).
 
 
 * **`voiceChatWhisperRange`** (int)
 
-  * Defaults by platform:
-    - Forge/NeoForge: `20`
-    - Fabric: `8`
+  * **Defaults by platform:**
+    - **Forge/NeoForge:** `20`
+    - **Fabric:** `8`
   * Range (blocks) for detecting “whisper” voice chat.
 
 
 * **`voiceChatNormalRange`** (int)
 
-  * Defaults by platform:
-    - Forge/NeoForge: `40`
-    - Fabric: `32`
+  * **Defaults by platform:**
+    - **Forge/NeoForge:** `40`
+    - **Fabric:** `32`
   * Range (blocks) for normal (unamplified) voice chat.
 
 
 * **`voiceChatWeight`** (double)
 
-  * Defaults by platform:
-    - Forge/NeoForge: `10.0`
-    - Fabric: `50.0`
+  * **Defaults by platform:**
+    - **Forge/NeoForge:** `10.0`
+    - **Fabric:** `50.0`
   * Sound weight for voice chat events.
 
 
@@ -982,14 +1004,15 @@ These base values apply **before** any camouflage/movement/weather modifiers:
     ]
     ```
 
+See Section 9.5 for examples of configuring `voiceChatDbThresholdMap`.
 
-> Platform note (Plasmo Voice):
+> **Platform note (Plasmo Voice):**
 > On Forge/NeoForge, the mod can optionally load a Plasmo Voice add-on if present to integrate voice events. On Fabric, the integration uses the Fabric-compatible voice chat plugin API; Plasmo Voice availability differs.
 
 
 ### 7.3 Point Blank (Fabric)
 
-> Fabric-only integration for the Point Blank mod. Not applicable on Forge/NeoForge (use TacZ section above).
+> **Fabric-only** integration for the Point Blank mod. Not applicable on Forge/NeoForge (use TacZ section above).
 
 
 * **`enablePointBlankIntegration`** (boolean)
@@ -1013,13 +1036,13 @@ These base values apply **before** any camouflage/movement/weather modifiers:
 * **`pointblankShootRange`** (double)
 
   * Default (Fabric): `128.0`
-  * Fallback detection range for shoot sounds; known guns use their decibel value.
+  * Fallback detection range for shoot sounds; known guns use their per-weapon mapping in `pointblankGunShootRanges`.
 
 
 * **`pointblankShootWeight`** (int)
 
   * Default (Fabric): `10`
-  * Fallback sound weight for shoot events; known guns use `decibels/10.0`.
+  * Fallback sound weight for shoot events; known guns use `per-weapon range / 10.0`.
 
 
 * **`pointblankBaseAttachmentReduction`** (double)
@@ -1053,7 +1076,7 @@ These base values apply **before** any camouflage/movement/weather modifiers:
       "pointblank:javelin;200.0"
     ]
     ```
-  * Entries are `"modid:item;decibels"`. You can add custom guns here.
+  * Entries are "`modid:item;range`" (in blocks). These are effective detection ranges, not true decibels. You can add custom guns here.
 
 
 * **`pointblankAttachmentSoundReductions`** (string list)
@@ -1081,7 +1104,7 @@ These base values apply **before** any camouflage/movement/weather modifiers:
       "pointblank:smg_suppressor;90.0"
     ]
     ```
-  * Positive reduces flash range; negative would increase it (for muzzle brakes).
+  * Positive values reduce flash range; negative values increase it (e.g., muzzle brakes).
 
 
 ---
@@ -1090,6 +1113,43 @@ These base values apply **before** any camouflage/movement/weather modifiers:
 
 {{ ... }}
 Use this as a **cheat-sheet** for quickly tuning the most common parameters. All names and descriptions correspond exactly to fields in `soundattract-common.toml`.
+
+### 8.0 Glossary & Units
+
+* **Range (blocks)**
+
+  * Horizontal radius in blocks within which mobs can detect a sound or see a player (after modifiers).
+  * Used by `rawSoundDefaults` and as fallbacks in TacZ/Point Blank integrations.
+
+* **Weight (intensity)**
+
+  * Dimensionless “loudness/urgency” factor. Higher = more attractive to mobs and stronger tie-breaker versus other sounds.
+  * Heuristics: TacZ weight ≈ gun decibels ÷ 10. Point Blank fallback weight = per-weapon range ÷ 10.
+
+* **Decibels (TacZ) vs. Effective Range (Point Blank)**
+
+  * TacZ: guns define real-world-like `decibels`; attachments subtract dB via `taczAttachmentReductions`.
+  * Point Blank (Fabric): per-weapon entries are effective detection ranges (in blocks), not literal dB.
+  * Both TacZ and Point Blank share the global visual flash fields: `gunshotBaseDetectionRange` and `gunshotDetectionDurationTicks`.
+
+* **Ticks**
+
+  * 20 ticks = 1 second.
+  * Common timing fields: `scanCooldownTicks`, `stealthCheckInterval`, `groupAssignInterval`, `gunshotDetectionDurationTicks`.
+
+* **Multipliers**
+
+  * Voice Chat: `voiceChatDbThresholdMap` chooses a multiplier × base whisper/normal range.
+  * Stealth: light/weather/movement/invisibility multiply visual detection ranges.
+
+* **Detection Window (Gunshots)**
+
+  * `gunshotDetectionDurationTicks` = time the enhanced visual detection from a muzzle flash persists.
+  * Muzzle flash final range is clamped: `max(0, gunshotBaseDetectionRange − attachmentReduction)`.
+
+* **Global Gates (minimum weights)**
+
+  * `minSoundLevelForPlayer` and `minSoundLevelForMob` act as thresholds before per-sound ranges apply. Integration-generated events below these minima are ignored.
 
 ### 8.1 AI & Sound
 
@@ -1198,6 +1258,8 @@ Use this as a **cheat-sheet** for quickly tuning the most common parameters. All
 
 ### 8.6 Integrations
 
+Note: `gunshotBaseDetectionRange` and `gunshotDetectionDurationTicks` are global and shared by both TacZ and Point Blank integrations.
+
 * **TacZ:**
 
   * `enableTaczIntegration`
@@ -1304,6 +1366,11 @@ camouflageSets = [
 > Defaults differ by platform. Choose the block that matches your platform.
 
 ```toml
+# Minimal (any platform)
+enableVoiceChatIntegration = true
+```
+
+```toml
 # ───────── Simple VC (Forge/NeoForge) ─────────
 enableVoiceChatIntegration = true
 voiceChatWhisperRange = 20
@@ -1340,7 +1407,139 @@ numEdgeSectors = 12
 groupAssignInterval = 100   # runs group-assignment every 100 ticks instead of 200
 ```
 
----
+### 9.7 TacZ Quick Example (Forge/NeoForge)
+
+```toml
+# Minimal
+enableTaczIntegration = true
+```
+
+```toml
+# ───────── TacZ (Forge/NeoForge) ─────────
+enableTaczIntegration = true
+  
+# Map gun sound IDs to decibel levels (higher = louder)
+taczGunShootDecibels = [
+  "tacz:ak47;158.9",
+  "tacz:deserteagle;154.3"
+]
+ 
+# Attachment sound reductions (decibels subtracted)
+taczAttachmentReductions = [
+  "tacz:suppressor;35.0",
+  "tacz:flash_hider;15.0"
+]
+taczAttachmentReductionDefault = 10.0
+  
+# Visual flash tuning: base flash visibility and per-muzzle reductions
+gunshotBaseDetectionRange = 128.0
+gunshotDetectionDurationTicks = 60
+taczMuzzleFlashReductions = [
+  "tacz:muzzle_silencer_mirage;100.0",
+  "tacz:muzzle_silencer_vulture;110.0",
+  "tacz:muzzle_silencer_knight_qd;105.0"
+]
+```
+
+### 9.8 Point Blank Quick Example (Fabric)
+
+```toml
+# Minimal
+enablePointBlankIntegration = true
+```
+
+```toml
+# ───────── Point Blank (Fabric) ─────────
+enablePointBlankIntegration = true
+
+# Per-weapon detection range mapping (in blocks)
+pointblankGunShootRanges = [
+  "pointblank:glock17;128.0",
+  "pointblank:deserteagle;140.0",
+  "pointblank:m4a1;118.0",
+  "pointblank:ak74;128.0",
+  "pointblank:javelin;200.0"
+]
+
+# Fallbacks (used if a gun is not listed above)
+pointblankShootRange = 128.0
+pointblankShootWeight = 10
+pointblankReloadRange = 9.0
+pointblankReloadWeight = 9
+
+# Attachment sound reductions (decibels subtracted)
+pointblankBaseAttachmentReduction = 0.0
+pointblankAttachmentSoundReductions = [
+  "pointblank:ar_suppressor;40.0",
+  "pointblank:ak_suppressor;40.0",
+  "pointblank:smg_suppressor;40.0"
+]
+
+# Visual flash tuning: base flash visibility and per-muzzle reductions
+gunshotBaseDetectionRange = 128.0
+gunshotDetectionDurationTicks = 60
+pointblankMuzzleFlashReductions = [
+  "pointblank:ar_suppressor;90.0",
+  "pointblank:ak_suppressor;90.0",
+  "pointblank:smg_suppressor;90.0"
+]
+```
+
+### 9.9 Scorched Guns Quick Example
+
+```toml
+# ───────── Scorched Guns ─────────
+# Whitelist Scorched Guns sound IDs and give ranges/weights
+soundIdWhitelist = [
+  "scorchedguns:weapon.pistol.fire",
+  "scorchedguns:weapon.rifle.fire",
+  "scorchedguns:weapon.pistol.reload"
+]
+
+rawSoundDefaults = [
+  "scorchedguns:weapon.pistol.fire:40.0:10.0",  # pistol fire → 40-block range, weight 10.0
+  "scorchedguns:weapon.rifle.fire:60.0:20.0",   # rifle fire  → 60-block range, weight 20.0
+  "scorchedguns:weapon.pistol.reload:15.0:5.0"  # reload      → 15-block range, weight 5.0
+]
+```
+
+### 9.10 Ewewukek’s Musket Mod Quick Example
+
+```toml
+# ───────── Ewewukek’s Musket Mod ─────────
+soundIdWhitelist = [
+  "musketmod:musket_fire",
+  "musketmod:musket_reload",
+  "musketmod:flintlock_fire",
+  "musketmod:flintlock_reload"
+]
+
+rawSoundDefaults = [
+  "musketmod:musket_fire:50.0:18.0",      # musket shot → 50-block range, weight 18.0
+  "musketmod:musket_reload:20.0:5.0",     # reload      → 20-block range, weight 5.0
+  "musketmod:flintlock_fire:40.0:15.0",   # flintlock   → 40-block range, weight 15.0
+  "musketmod:flintlock_reload:15.0:4.0"   # reload      → 15-block range, weight 4.0
+]
+```
+
+### 9.11 MrCrayfish’s Gun Mod (Unofficial) Quick Example
+
+```toml
+# ───────── MrCrayfish’s Gun Mod (Unofficial) ─────────
+soundIdWhitelist = [
+  "gunmod:handgun_fire",
+  "gunmod:handgun_reload",
+  "gunmod:rifle_fire",
+  "gunmod:rifle_reload"
+]
+
+rawSoundDefaults = [
+  "gunmod:handgun_fire:35.0:12.0",  # handgun    → 35-block range, weight 12.0
+  "gunmod:handgun_reload:12.0:4.0", # reload     → 12-block range, weight 4.0
+  "gunmod:rifle_fire:60.0:22.0",    # rifle      → 60-block range, weight 22.0
+  "gunmod:rifle_reload:18.0:6.0"     # reload     → 18-block range, weight 6.0
+]
+```
 
 ## 10 🆘 Troubleshooting
 

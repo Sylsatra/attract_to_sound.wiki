@@ -420,6 +420,28 @@ The **Attract to Sound** mod brings a new dimension of realism and challenge to 
   * Self‐contained: no external dependencies except optional integration mods (Simple Voice Chat, TacZ, Point Blank on Fabric).
   * Compatible with both vanilla multiplayer and modded servers (Forge/Fabric).
 
+### 8.1 Performance Optimizations (v4.0.9)
+
+* **Async sound tracking + per‑tick caching**
+
+  * `AttractionGoal` prioritizes asynchronous sound results and caches decisions each tick to cut redundant scans.
+
+* **Per‑dimension mob grouping**
+
+  * `MobGroupManager` tracks groups and leader caps independently per dimension, reducing cross‑dimension contention.
+
+* **Follower AI pathing fix**
+
+  * Followers now respect `groupDistance` consistently, reducing pointless path recalculations and thrashing.
+
+* **Startup lag mitigation**
+
+  * New `initialGroupComputationDelay` defers the first full group scan after world load to avoid a spike on server start.
+
+* **Quality‑of‑life: config migration**
+
+  * `configSchemaVersion` enables automatic migration of renamed/added keys—no need to delete existing configs.
+
 ---
 
 ## 🧩 9. Extensible & Mod-Friendly

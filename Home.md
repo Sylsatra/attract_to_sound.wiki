@@ -15,6 +15,7 @@ Welcome to the official wiki for the **Attract to Sound** mod. This mod transfor
 
 ## 🆕 What's New
 
+- v4.0.9: Major performance overhaul — startup lag fix (configurable initial group scan delay), async sound tracking with per-tick caching, follower AI respects `groupDistance`, per-dimension grouping, and auto config migration. See the [Changelog](https://github.com/Sylsatra/attract_to_sound/wiki/Changelog).
 - Added Plasmo Voice support (Forge/NeoForge, Fabric). See Configuration → [Simple Voice Chat](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#72-simple-voice-chat-mod).
 - New AI: mobs can break blocks to reach the player or sound source (disabled by default). See [Changelog](https://github.com/Sylsatra/attract_to_sound/wiki/Changelog).
 - Visibility tweak: mobs can see through blocks like glass/fence gates (configurable). See [Changelog](https://github.com/Sylsatra/attract_to_sound/wiki/Changelog).

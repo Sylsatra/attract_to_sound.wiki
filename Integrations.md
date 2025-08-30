@@ -28,6 +28,8 @@ The **Attract to Sound** mod supports seamless integration with several popular 
   * Install Point Blank on Fabric, then configure ranges/weights and reductions via Attract to Sound’s config.
   * See Configuration → [Point Blank (Fabric)](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#73-point-blank-fabric) for exact keys and defaults.
 
+> Quick copy-paste example: Configuration → [9.8 Point Blank Quick Example (Fabric)](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#98-point-blank-quick-example-fabric)
+
 ---
 
 ## 🗣️ [Simple Voice Chat](https://www.curseforge.com/minecraft/mc-mods/simple-voice-chat) Integration
@@ -39,11 +41,16 @@ The **Attract to Sound** mod supports seamless integration with several popular 
 
   * Allows mobs to detect and respond to your actual in-game voice.
   * Whispering (low volume) produces a short-range sound event, while normal talking produces a longer range.
+  * Dynamic range scaling based on microphone loudness using `voiceChatDbThresholdMap`.
 
 * **Platform defaults:**
   * **Forge/NeoForge:** Whisper 20 blocks, Normal 40 blocks, `voiceChatWeight` 10.0
   * **Fabric:** Whisper 8 blocks, Normal 32 blocks, `voiceChatWeight` 50.0
+  * **Dynamic range via dB map (new):** Final range = base range × multiplier chosen from `voiceChatDbThresholdMap`.
+    - Example defaults: `50:1.0`, `30:0.7`, `10:0.3` (below 10 → 0).
   * See Configuration → [Simple Voice Chat](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#72-simple-voice-chat-mod).
+
+> Quick copy-paste example: Configuration → [9.5 Enable Simple Voice Chat Integration](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#95-enable-simple-voice-chat-integration)
 
 * **Forge/NeoForge add-on:** If present, a Plasmo Voice add-on can be loaded to integrate its voice events too.
 
@@ -52,16 +59,31 @@ The **Attract to Sound** mod supports seamless integration with several popular 
   1. Download and install **Simple Voice Chat** (`simplevoicechat-<version>.jar`) into your `mods/` folder.
   2. In `config/soundattract-common.toml`, add or update:
 
-     ```toml
-     # ── Simple Voice Chat Integration ──
-     enableVoiceChatIntegration = true
-     voiceChatWhisperRange   = 8     # mobs hear whispers up to  8 blocks
-     voiceChatNormalRange    = 24    # mobs hear normal chat up to 24 blocks
-     voiceChatWeight         = 12.0  # “intensity” of voice events
-     ```
-
-     > **Note:** No explicit sound IDs are required—Attract to Sound automatically listens for `simplevoicechat:voice` events under the hood.
-     > These values are examples. Platform-specific defaults differ; see the Configuration link above.
+    ```toml
+    # ── Simple Voice Chat Integration ──
+    enableVoiceChatIntegration = true
+    
+    # Base ranges; actual range scales with voiceChatDbThresholdMap
+    voiceChatWhisperRange   = 8     # mobs hear whispers up to ~8 blocks (before scaling)
+    voiceChatNormalRange    = 24    # mobs hear normal chat up to ~24 blocks (before scaling)
+    
+    # Intensity of voice events
+    voiceChatWeight         = 12.0
+    
+    # Loudness → range multiplier map (threshold:multiplier)
+    # Thresholds are in normalized dB (0…127), derived from dBFS via: normDb = clamp(dbFS, -127, 0) + 127
+    # We pick the first entry whose threshold ≤ normDb; finalRange = baseRange × multiplier
+    voiceChatDbThresholdMap = [
+      "50:1.0",  # loud → full base range
+      "30:0.7",  # medium
+      "10:0.3"   # quiet
+    ]              # below 10 → 0 (ignored)
+    ```
+  
+    > **Notes:**
+    > - No explicit sound IDs are required—Attract to Sound automatically listens for `simplevoicechat:voice` events.
+    > - These are example values. Platform-specific defaults differ; see the Configuration link above.
+    > - If the player toggles whisper mode in Simple Voice Chat, the mod uses `voiceChatWhisperRange` as base; otherwise `voiceChatNormalRange`.
 
 * **Gameplay Tips:**
 
@@ -124,6 +146,8 @@ The **Attract to Sound** mod supports seamless integration with several popular 
 
 > See Configuration → [TacZ](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#71-tacz-gun-mod) for exact keys and defaults.
 
+> Quick copy-paste example: Configuration → [9.7 TacZ Quick Example (Forge/NeoForge)](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#97-tacz-quick-example-forgeneoforge)
+
 * **How It Works Internally:**
 
   1. **Suffuse** reads the TacZ JSON files at world-load time, parsing each gun’s `"decibels"` property.
@@ -174,6 +198,8 @@ The **Attract to Sound** mod supports seamless integration with several popular 
 
      > **Tip:** Use `soundIdWhitelist` to ensure Attract to Sound recognizes each `scorchedguns:…` event. Then define its range/weight in `rawSoundDefaults`.
 
+> Quick copy-paste example: Configuration → [9.9 Scorched Guns Quick Example](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#99-scorched-guns-quick-example)
+
 * **Gameplay Tips:**
 
   * **Mix & Match:** Scorched Guns has dozens of weapons—pick the quietest “semi-auto” pistol for stealth runs (e.g., weight 10.0, range 40).
@@ -214,6 +240,8 @@ The **Attract to Sound** mod supports seamless integration with several popular 
      ```
 
      > **Note:** These IDs (`musketmod:musket_fire`, etc.) are examples. If the mod’s JSON uses different names (check `/assets/musketmod/sounds.json`), adjust accordingly.
+
+> Quick copy-paste example: Configuration → [9.10 Ewewukek’s Musket Mod Quick Example](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#910-ewewukeks-musket-mod-quick-example)
 
 * **Gameplay Tips:**
 
@@ -256,6 +284,8 @@ The **Attract to Sound** mod supports seamless integration with several popular 
      ```
 
      > **IMPORTANT:** The actual sound event names can differ—inspect `data/gunmod/sounds.json` inside the JAR (use a ZIP tool) to get the correct `gunmod:<sound_name>` entries.
+
+> Quick copy-paste example: Configuration → [9.11 MrCrayfish’s Gun Mod (Unofficial) Quick Example](https://github.com/Sylsatra/attract_to_sound/wiki/Configuration#911-mrcrayfishs-gun-mod-unofficial-quick-example)
 
 * **Gameplay Tips:**
 
